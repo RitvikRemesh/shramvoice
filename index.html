@@ -35,7 +35,7 @@
         <header class="topbar">
           <a class="mobile-brand" href="#overview" aria-label="ShramVoice home" data-i18n-aria="home"><span class="brand-mark">✳</span><span class="brand-name">shram<span>voice</span></span></a>
           <div class="location"><span class="location-pin">⌖</span><span>Kochi, Kerala</span><span class="location-dot"></span><span class="today-label" id="today-label"></span></div>
-          <div class="topbar-actions"><span class="offline-pill"><span></span><span data-i18n="savedOnDevice">Saved on this device</span></span><button class="icon-button" id="help-button" aria-label="Help" data-i18n-aria="help">?</button></div>
+          <div class="topbar-actions"><span class="offline-pill"><span></span><span data-i18n="savedOnDevice">Saved on this device</span></span><button class="account-button" id="account-button" type="button" aria-label="Account and sync" data-i18n-aria="accountSync"><span aria-hidden="true">♙</span><span class="account-button-label" data-i18n="accountSync">Account &amp; sync</span></button><button class="icon-button" id="help-button" aria-label="Help" data-i18n-aria="help">?</button></div>
         </header>
 
         <div class="content-wrap">
@@ -121,7 +121,38 @@
       </form>
     </dialog>
     <dialog class="help-dialog" id="help-dialog"><button class="dialog-close" id="close-help" aria-label="Close" data-i18n-aria="close">×</button><span class="dialog-icon">✳</span><p class="eyebrow" data-i18n="quickGuide">A QUICK GUIDE</p><h2 data-i18n="helpTitle">Your work, remembered.</h2><p data-i18n="helpBodyOne">Tell ShramVoice how many hours you worked, your agreed daily wage and how much you received. Check the details, then confirm to save them on this device.</p><p data-i18n="helpBodyTwo">You can ask questions or download your wage book as a CSV report at any time.</p><button class="primary-button" id="got-it" data-i18n="gotIt">Got it</button></dialog>
+    <dialog class="cloud-dialog" id="account-dialog" aria-labelledby="cloud-title">
+      <button class="dialog-close" id="close-account" type="button" aria-label="Close" data-i18n-aria="close">×</button>
+      <p class="eyebrow" data-i18n="accountSync">ACCOUNT &amp; SYNC</p>
+      <h2 id="cloud-title" data-i18n="cloudAccountTitle">Your records, on your devices</h2>
+      <p class="cloud-intro" data-i18n="cloudAccountIntro">Connect a Supabase project to back up your wage records and access them on another device.</p>
+      <form id="cloud-config-form">
+        <label><span data-i18n="cloudProjectUrl">Supabase project URL</span><input id="cloud-project-url" type="url" autocomplete="url" placeholder="https://your-project.supabase.co" required></label>
+        <label><span data-i18n="cloudPublicKey">Public anon / publishable key</span><input id="cloud-public-key" type="text" autocomplete="off" spellcheck="false" required></label>
+        <p class="cloud-note" data-i18n="cloudKeyWarning">Only use the public anon/publishable key. Never enter a service_role or secret key here.</p>
+        <button class="confirm-record cloud-action" type="submit" data-i18n="cloudSaveConfig">Save project settings</button>
+      </form>
+      <form id="cloud-phone-form">
+        <label><span data-i18n="cloudPhoneLabel">Phone number (include country code)</span><input id="cloud-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+919876543210" required></label>
+        <button class="confirm-record cloud-action" id="cloud-send-otp" type="submit" data-i18n="cloudSendOtp">Send SMS code</button>
+      </form>
+      <form id="cloud-otp-form" hidden>
+        <label><span data-i18n="cloudOtpLabel">6-digit SMS code</span><input id="cloud-otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+        <button class="confirm-record cloud-action" type="submit" data-i18n="cloudVerifyOtp">Verify code</button>
+      </form>
+      <div class="cloud-account" id="cloud-account" hidden>
+        <p><span data-i18n="cloudSignedIn">Signed in as</span> <strong id="cloud-account-phone"></strong></p>
+        <div class="cloud-actions">
+          <button class="confirm-record" id="cloud-sync-now" type="button" data-i18n="cloudSyncNow">Sync now</button>
+          <button class="edit-record" id="cloud-sign-out" type="button" data-i18n="cloudSignOut">Sign out</button>
+        </div>
+        <button class="edit-record cloud-switch" id="cloud-switch-account" type="button" data-i18n="cloudSwitchAccount" hidden>Replace local records with this account's cloud records</button>
+      </div>
+      <p class="cloud-note cloud-setup-note" data-i18n="cloudSchemaHint">Phone OTP and cloud sync require SMS delivery to be enabled and the ShramVoice table/RLS policies to be installed in Supabase.</p>
+      <p class="cloud-status" id="cloud-status" role="status" aria-live="polite"></p>
+    </dialog>
     <script src="i18n.js"></script>
     <script src="app.js"></script>
+    <script src="cloud.js"></script>
   </body>
 </html>

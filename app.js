@@ -75,7 +75,13 @@ let records = getRecords();
 
 function saveRecords() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  window.dispatchEvent(new Event("shramvoice:records-saved"));
 }
+
+window.addEventListener("shramvoice:records-updated", () => {
+  records = getRecords();
+  render();
+});
 
 function money(amount) {
   return new Intl.NumberFormat(i18n.locale, { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
@@ -180,7 +186,8 @@ function parseEntry(text) {
     overtimeHours,
     overtimePay: totalOvertimePay,
     earned: wage + totalOvertimePay,
-    paid
+    paid,
+    updatedAt: new Date().toISOString()
   };
 }
 
@@ -250,7 +257,8 @@ document.getElementById("edit-form").addEventListener("submit", (event) => {
     overtimeHours,
     overtimePay,
     earned: Number(document.getElementById("edit-base-wage").value) + overtimePay,
-    paid: Number(document.getElementById("edit-paid").value)
+    paid: Number(document.getElementById("edit-paid").value),
+    updatedAt: new Date().toISOString()
   };
   if (!updated.date || !Number.isFinite(updated.hours) || updated.hours <= 0 ||
       !Number.isFinite(updated.baseWage) || updated.baseWage < 0 ||
