@@ -12,93 +12,94 @@
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="Main navigation">
-        <a class="brand" href="#" aria-label="ShramVoice home">
+      <aside class="sidebar" aria-label="Main navigation" data-i18n-aria="mainNavigation">
+        <a class="brand" href="#" aria-label="ShramVoice home" data-i18n-aria="home">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 36 36" fill="none"><path d="M18 5.5v25M5.5 18h25M9.16 9.16l17.68 17.68m0-17.68L9.16 26.84" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="18" r="4.3" fill="currentColor"/></svg>
           </span>
           <span class="brand-name">shram<span>voice</span></span>
         </a>
-        <p class="side-label">YOUR SPACE</p>
+        <p class="side-label" data-i18n="yourSpace">YOUR SPACE</p>
         <nav class="main-nav">
-          <a class="nav-link active" href="#overview" aria-current="page"><span class="nav-icon">⌂</span> Overview</a>
-          <a class="nav-link" href="#records"><span class="nav-icon">▤</span> My records</a>
-          <a class="nav-link" href="#reminders"><span class="nav-icon">◷</span> Reminders</a>
+          <a class="nav-link active" href="#overview" aria-current="page"><span class="nav-icon">⌂</span><span data-i18n="overview">Overview</span></a>
+          <a class="nav-link" href="#records"><span class="nav-icon">▤</span><span data-i18n="myRecords">My records</span></a>
+          <a class="nav-link" href="#reminders"><span class="nav-icon">◷</span><span data-i18n="reminders">Reminders</span></a>
         </nav>
         <div class="sidebar-bottom">
-          <div class="privacy-note"><span class="privacy-icon">◈</span><div><strong>Your records stay yours</strong><span>Saved privately on this device</span></div></div>
-          <div class="profile"><div class="avatar">RK</div><div class="profile-copy"><strong>Ravi Kumar</strong><span>Worker account</span></div><button class="more-button" aria-label="Profile options">···</button></div>
+          <div class="privacy-note"><span class="privacy-icon">◈</span><div><strong data-i18n="recordsStayYours">Your records stay yours</strong><span data-i18n="savedPrivately">Saved privately on this device</span></div></div>
+          <div class="profile"><div class="avatar">RK</div><div class="profile-copy"><strong>Ravi Kumar</strong><span data-i18n="workerAccount">Worker account</span></div><button class="more-button" aria-label="Profile options" data-i18n-aria="profileOptions">···</button></div>
         </div>
       </aside>
 
       <main class="main-content" id="overview">
         <header class="topbar">
-          <a class="mobile-brand" href="#overview" aria-label="ShramVoice home"><span class="brand-mark">✳</span><span class="brand-name">shram<span>voice</span></span></a>
+          <a class="mobile-brand" href="#overview" aria-label="ShramVoice home" data-i18n-aria="home"><span class="brand-mark">✳</span><span class="brand-name">shram<span>voice</span></span></a>
           <div class="location"><span class="location-pin">⌖</span><span>Kochi, Kerala</span><span class="location-dot"></span><span class="today-label" id="today-label"></span></div>
-          <div class="topbar-actions"><span class="offline-pill"><span></span> Saved on this device</span><button class="icon-button" id="help-button" aria-label="Help">?</button></div>
+          <div class="topbar-actions"><span class="offline-pill"><span></span><span data-i18n="savedOnDevice">Saved on this device</span></span><button class="icon-button" id="help-button" aria-label="Help" data-i18n-aria="help">?</button></div>
         </header>
 
         <div class="content-wrap">
           <section class="welcome-row">
-            <div><p class="eyebrow">YOUR WORK. YOUR RECORD.</p><h1>Good morning, Ravi <span class="wave">✳</span></h1><p class="welcome-subtitle">A clear record of every hard-earned rupee.</p></div>
-            <button class="secondary-button" id="export-button"><span class="download-icon">↓</span> Download report</button>
+            <div><p class="eyebrow" data-i18n="welcomeEyebrow">YOUR WORK. YOUR RECORD.</p><h1><span data-i18n="welcomeTitle">Good morning, Ravi</span> <span class="wave">✳</span></h1><p class="welcome-subtitle" data-i18n="welcomeSubtitle">A clear record of every hard-earned rupee.</p></div>
+            <button class="secondary-button" id="export-button"><span class="download-icon">↓</span><span data-i18n="downloadReport">Download report</span></button>
           </section>
 
-          <section class="summary-grid" aria-label="Wage summary">
+          <section class="summary-grid" aria-label="Wage summary" data-i18n-aria="wageSummary">
             <article class="summary-card balance-card">
-              <div class="card-top"><span class="card-label">Still owed to you</span><span class="card-symbol balance-symbol">₹</span></div>
+              <div class="card-top"><span class="card-label" data-i18n="stillOwed">Still owed to you</span><span class="card-symbol balance-symbol">₹</span></div>
               <div class="metric" id="pending-total">₹0</div>
-              <div class="card-foot"><span class="status-dot"></span><span id="pending-caption">Across all your records</span></div>
+              <div class="card-foot"><span class="status-dot"></span><span id="pending-caption"></span></div>
             </article>
             <article class="summary-card">
-              <div class="card-top"><span class="card-label">Days worked</span><span class="card-symbol">▦</span></div>
+              <div class="card-top"><span class="card-label" data-i18n="daysWorked">Days worked</span><span class="card-symbol">▦</span></div>
               <div class="metric" id="days-total">0 <small>days</small></div>
-              <div class="card-foot"><span class="trend-icon">↗</span><span id="days-caption">This month</span></div>
+              <div class="card-foot"><span class="trend-icon">↗</span><span id="days-caption"></span></div>
             </article>
             <article class="summary-card">
-              <div class="card-top"><span class="card-label">Received this month</span><span class="card-symbol">↙</span></div>
+              <div class="card-top"><span class="card-label" data-i18n="receivedThisMonth">Received this month</span><span class="card-symbol">↙</span></div>
               <div class="metric" id="paid-total">₹0</div>
-              <div class="card-foot"><span id="paid-caption">Your recorded payments</span></div>
+              <div class="card-foot"><span id="paid-caption"></span></div>
             </article>
           </section>
 
           <section class="work-grid">
             <article class="voice-card" aria-labelledby="voice-heading">
-              <div class="voice-heading-row"><div><p class="eyebrow light-eyebrow">QUICK RECORD</p><h2 id="voice-heading">How was work today?</h2></div><span class="voice-card-icon">✳</span></div>
-              <p class="voice-description">Just tell me what you worked and what you were paid.</p>
-              <div class="language-row"><label for="voice-language">Speak in</label><select id="voice-language" aria-label="Voice language"><option value="en-IN">English</option><option value="ml-IN">മലയാളം · Malayalam</option><option value="hi-IN">हिन्दी · Hindi</option><option value="bn-IN">বাংলা · Bengali</option><option value="or-IN">ଓଡ଼ିଆ · Odia</option></select><span class="language-chevron">⌄</span></div>
-              <div class="voice-input-wrap"><textarea id="voice-input" rows="2" aria-label="Describe your work" placeholder="For example: I worked 8 hours today. My wage is 800 rupees, and I received 500."></textarea><button class="mic-button" id="mic-button" aria-label="Start voice recording"><span class="mic-icon">🎙</span></button></div>
-              <div class="voice-controls"><span class="recording-status" id="recording-status">Tap the mic to speak, or type here</span><button class="text-button" id="sample-button">Try an example <span>→</span></button></div>
-              <button class="primary-button" id="review-button"><span>Review my record</span><span class="button-arrow">→</span></button>
-              <p class="voice-hint"><span>◈</span> Nothing is saved until you confirm it.</p>
+              <div class="voice-heading-row"><div><p class="eyebrow light-eyebrow" data-i18n="quickRecord">QUICK RECORD</p><h2 id="voice-heading" data-i18n="workToday">How was work today?</h2></div><span class="voice-card-icon">✳</span></div>
+              <p class="voice-description" data-i18n="workDescription">Just tell me what you worked and what you were paid.</p>
+              <div class="language-row"><label for="voice-language" data-i18n="languageLabel">Language</label><select id="voice-language" aria-label="Interface and voice language" data-i18n-aria="languageLabel"><option value="en-IN">English</option><option value="ml-IN">മലയാളം · Malayalam</option><option value="hi-IN">हिन्दी · Hindi</option><option value="bn-IN">বাংলা · Bengali</option><option value="or-IN">ଓଡ଼ିଆ · Odia</option></select><span class="language-chevron">⌄</span></div>
+              <div class="voice-input-wrap"><textarea id="voice-input" rows="2" aria-label="Describe your work" data-i18n-aria="describeWork" placeholder="For example: I worked 8 hours today. My wage is 800 rupees, and I received 500." data-i18n-placeholder="entryPlaceholder"></textarea><button class="mic-button" id="mic-button" aria-label="Start voice recording" data-i18n-aria="startRecording"><span class="mic-icon">🎙</span></button></div>
+              <div class="voice-controls"><span class="recording-status" id="recording-status" data-i18n="tapToSpeak">Tap the mic to speak, or type here</span><button class="text-button" id="sample-button"><span data-i18n="tryExample">Try an example</span> <span>→</span></button></div>
+              <button class="primary-button" id="review-button"><span data-i18n="reviewRecord">Review my record</span><span class="button-arrow">→</span></button>
+              <p class="voice-hint"><span>◈</span> <span data-i18n="confirmHint">Nothing is saved until you confirm it.</span></p>
               <div class="record-preview" id="record-preview" hidden></div>
             </article>
 
             <article class="recent-card" id="records">
-              <div class="section-heading"><div><p class="eyebrow">YOUR WAGE BOOK</p><h2>Recent records <span class="sample-badge" id="sample-badge">EXAMPLE DATA</span></h2></div><button class="view-all" id="show-all" type="button">See all <span>→</span></button></div>
+              <div class="section-heading"><div><p class="eyebrow" data-i18n="wageBook">YOUR WAGE BOOK</p><h2><span data-i18n="recentRecords">Recent records</span> <span class="sample-badge" id="sample-badge" data-i18n="exampleData">EXAMPLE DATA</span></h2></div><button class="view-all" id="show-all" type="button"><span data-i18n="seeAll">See all</span> <span>→</span></button></div>
               <div class="records-list" id="records-list"></div>
-              <div class="empty-records" id="empty-records" hidden><span>▤</span><strong>Your records will appear here</strong><span>Add your first workday using the voice assistant.</span></div>
-              <div class="records-footer"><span class="records-lock">◈</span> Only you can see these records</div>
+              <div class="empty-records" id="empty-records" hidden><span>▤</span><strong data-i18n="emptyRecords">Your records will appear here</strong><span data-i18n="emptyRecordsHint">Add your first workday using the voice assistant.</span></div>
+              <div class="records-footer"><span class="records-lock">◈</span> <span data-i18n="onlyYouSee">Only you can see these records</span></div>
             </article>
           </section>
 
           <section class="bottom-grid">
             <article class="ask-card">
               <div class="ask-icon">✳</div>
-              <div class="ask-content"><p class="eyebrow">ASK SHRAMA</p><h2>Have a question?</h2><p>Ask about your wages, workdays or payments.</p><div class="ask-query-row"><input id="question-input" type="text" placeholder="e.g. How much is pending this month?" aria-label="Ask about your wages"><button id="ask-button" aria-label="Ask question">→</button></div><div class="answer-box" id="answer-box" aria-live="polite" hidden></div></div>
+              <div class="ask-content"><p class="eyebrow" data-i18n="askShrama">ASK SHRAMA</p><h2 data-i18n="haveQuestion">Have a question?</h2><p data-i18n="questionHint">Ask about your wages, workdays or payments.</p><div class="ask-query-row"><input id="question-input" type="text" placeholder="e.g. How much is pending this month?" aria-label="Ask about your wages" data-i18n-placeholder="questionPlaceholder" data-i18n-aria="askWages"><button id="ask-button" aria-label="Ask question" data-i18n-aria="askQuestion">→</button></div><div class="answer-box" id="answer-box" aria-live="polite" hidden></div></div>
             </article>
             <article class="reminder-card" id="reminders">
-              <div class="reminder-top"><span class="reminder-icon">◷</span><span class="reminder-tag">A LITTLE NUDGE</span></div>
-              <h2>Remember to log your work</h2><p>A small daily note makes payday clearer.</p>
-              <label class="reminder-toggle"><span class="sr-only">Enable daily work reminder</span><input id="reminder-toggle" type="checkbox"><span class="toggle-track"></span><span id="reminder-label">Daily reminder off</span></label>
+              <div class="reminder-top"><span class="reminder-icon">◷</span><span class="reminder-tag" data-i18n="gentleReminder">A LITTLE NUDGE</span></div>
+              <h2 data-i18n="rememberWork">Remember to log your work</h2><p data-i18n="reminderHint">A small daily note makes payday clearer.</p>
+              <label class="reminder-toggle"><span class="sr-only" data-i18n="enableReminder">Enable daily work reminder</span><input id="reminder-toggle" type="checkbox"><span class="toggle-track"></span><span id="reminder-label"></span></label>
             </article>
           </section>
-          <footer class="page-footer"><span>Made for the people who build our tomorrow.</span><span>श्रम की गरिमा · Dignity in every day's work</span></footer>
+          <footer class="page-footer"><span data-i18n="footerMadeFor">Made for the people who build our tomorrow.</span><span data-i18n="footerDignity">श्रम की गरिमा · Dignity in every day's work</span></footer>
         </div>
       </main>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <dialog class="help-dialog" id="help-dialog"><button class="dialog-close" id="close-help" aria-label="Close">×</button><span class="dialog-icon">✳</span><p class="eyebrow">A QUICK GUIDE</p><h2>Your work, remembered.</h2><p>Tell ShramVoice how many hours you worked, your agreed daily wage and how much you received. Check the details, then confirm to save them on this device.</p><p>You can ask questions or download your wage book as a CSV report at any time.</p><button class="primary-button" id="got-it">Got it</button></dialog>
+    <dialog class="help-dialog" id="help-dialog"><button class="dialog-close" id="close-help" aria-label="Close" data-i18n-aria="close">×</button><span class="dialog-icon">✳</span><p class="eyebrow" data-i18n="quickGuide">A QUICK GUIDE</p><h2 data-i18n="helpTitle">Your work, remembered.</h2><p data-i18n="helpBodyOne">Tell ShramVoice how many hours you worked, your agreed daily wage and how much you received. Check the details, then confirm to save them on this device.</p><p data-i18n="helpBodyTwo">You can ask questions or download your wage book as a CSV report at any time.</p><button class="primary-button" id="got-it" data-i18n="gotIt">Got it</button></dialog>
+    <script src="i18n.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

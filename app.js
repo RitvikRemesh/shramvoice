@@ -8,12 +8,18 @@ const recordingStatus = document.getElementById("recording-status");
 const micButton = document.getElementById("mic-button");
 const languageSelect = document.getElementById("voice-language");
 const toast = document.getElementById("toast");
+const i18n = window.shramI18n;
 let pendingRecord = null;
 let recognition = null;
 let toastTimer;
 let showAllRecords = false;
 
-dateLabel.textContent = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" }).format(today);
+languageSelect.value = i18n.language;
+dateLabel.textContent = new Intl.DateTimeFormat(i18n.locale, { weekday: "short", day: "numeric", month: "short" }).format(today);
+
+function tr(key, values) {
+  return i18n.translate(key, values);
+}
 
 function localDate(date) {
   const year = date.getFullYear();
@@ -47,7 +53,7 @@ function getRecords() {
   } catch (error) {
     if (error instanceof SyntaxError || error.message === "Saved wage records are not in the expected format.") {
       localStorage.removeItem(STORAGE_KEY);
-      showToast("Saved records could not be read. A fresh wage book is ready.");
+      showToast(tr("storageError"));
       return [];
     }
     throw error;
@@ -61,7 +67,7 @@ function saveRecords() {
 }
 
 function money(amount) {
-  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
+  return new Intl.NumberFormat(i18n.locale, { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
 }
 
 function monthRecords() {
@@ -77,12 +83,12 @@ function render() {
   document.getElementById("sample-badge").hidden = !hasExampleRecords;
   const outstanding = records.reduce((sum, record) => sum + Math.max(0, record.earned - record.paid), 0);
   document.getElementById("pending-total").textContent = money(outstanding);
-  document.getElementById("days-total").innerHTML = `${month.length} <small>${month.length === 1 ? "day" : "days"}</small>`;
+  document.getElementById("days-total").innerHTML = `${new Intl.NumberFormat(i18n.locale).format(month.length)} <small>${tr(month.length === 1 ? "dayUnit" : "daysUnit")}</small>`;
   document.getElementById("paid-total").textContent = money(month.reduce((sum, record) => sum + record.paid, 0));
   const pendingDays = records.filter((record) => record.earned > record.paid).length;
-  document.getElementById("pending-caption").textContent = `${pendingDays} ${pendingDays === 1 ? "workday" : "workdays"} with pending wages`;
-  document.getElementById("days-caption").textContent = `${month.length} recorded this month`;
-  document.getElementById("paid-caption").textContent = "Your recorded payments";
+  document.getElementById("pending-caption").textContent = tr(pendingDays === 1 ? "pendingCaptionOne" : "pendingCaptionMany", { count: pendingDays });
+  document.getElementById("days-caption").textContent = tr("daysCaption", { count: new Intl.NumberFormat(i18n.locale).format(month.length) });
+  document.getElementById("paid-caption").textContent = tr("recordedPayments");
 
   const list = document.getElementById("records-list");
   const empty = document.getElementById("empty-records");
@@ -90,14 +96,14 @@ function render() {
   const sortedRecords = [...records].sort((a, b) => b.date.localeCompare(a.date));
   const latest = showAllRecords ? sortedRecords : sortedRecords.slice(0, 4);
   document.getElementById("show-all").hidden = records.length <= 4;
-  document.getElementById("show-all").innerHTML = showAllRecords ? "Show recent <span>↑</span>" : "See all <span>→</span>";
+  document.getElementById("show-all").innerHTML = `<span>${tr(showAllRecords ? "showRecent" : "seeAll")}</span> <span>${showAllRecords ? "↑" : "→"}</span>`;
   empty.hidden = latest.length !== 0;
   latest.forEach((record) => {
     const date = new Date(`${record.date}T00:00:00`);
     const pending = Math.max(0, record.earned - record.paid);
     const row = document.createElement("div");
     row.className = "record-row";
-    row.innerHTML = `<div class="record-date"><strong>${date.getDate()}</strong><span>${new Intl.DateTimeFormat("en-IN", { month: "short" }).format(date)}</span></div><div class="record-detail"><strong>Workday · ${record.hours} hours</strong><span>Earned ${money(record.earned)} · Paid ${money(record.paid)}</span></div><div class="record-amount ${pending === 0 ? "paid" : ""}"><strong>${pending === 0 ? "Settled" : `${money(pending)} due`}</strong><span>${pending === 0 ? "All paid" : "Pending"}</span></div>`;
+    row.innerHTML = `<div class="record-date"><strong>${new Intl.NumberFormat(i18n.locale).format(date.getDate())}</strong><span>${new Intl.DateTimeFormat(i18n.locale, { month: "short" }).format(date)}</span></div><div class="record-detail"><strong>${tr("rowWorkday", { hours: new Intl.NumberFormat(i18n.locale).format(record.hours) })}</strong><span>${tr("rowEarnedPaid", { earned: money(record.earned), paid: money(record.paid) })}</span></div><div class="record-amount ${pending === 0 ? "paid" : ""}"><strong>${pending === 0 ? tr("rowSettled") : tr("rowDue", { amount: money(pending) })}</strong><span>${pending === 0 ? tr("rowAllPaid") : tr("rowPending")}</span></div>`;
     list.append(row);
   });
 }
@@ -118,17 +124,21 @@ function extractAmount(text, patterns) {
 }
 
 function parseEntry(text) {
-  const normalized = text.toLowerCase().replace(/,/g, "");
+  const digitSets = ["०१२३४५६७८९", "০১২৩৪৫৬৭৮৯", "୦୧୨୩୪୫୬୭୮୯", "൦൧൨൩൪൫൬൭൮൯"];
+  const digitMap = new Map();
+  digitSets.forEach((digits) => Array.from(digits).forEach((digit, index) => digitMap.set(digit, String(index))));
+  const normalized = Array.from(text.toLowerCase(), (character) => digitMap.get(character) || character).join("").replace(/,/g, "");
   const hours = extractAmount(normalized, [
     /(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|घंटे|മണിക്കൂർ|ঘণ্টা|ଘଣ୍ଟା)/i
   ]);
   const wage = extractAmount(normalized, [
-    /(?:daily wage|wage|rate|రోజువారీ|दिहाड़ी|मजदूरी|കൂലി|দিনের মজুরি|ମଜୁରି)\D{0,30}(\d+(?:\.\d+)?)/i,
+    /(?:daily wage|wage|rate|రోజువారీ|दिहाड़ी|मजदूरी|കൂലി|ദിവസക്കൂലി|দিনের মজুরি|দৈনিক মজুরি|ମଜୁରି)\D{0,30}(\d+(?:\.\d+)?)/i,
     /(?:₹|rs\.?|rupees?|रुपये|രൂപ|টাকা|ଟଙ୍କା)\s*(\d+(?:\.\d+)?)/i,
     /(\d+(?:\.\d+)?)\s*(?:₹|rs\.?|rupees?|रुपये|രൂപ|টাকা|ଟଙ୍କା)/i
   ]);
   const paid = extractAmount(normalized, [
-    /(?:received|paid|got|only|मिले|प्राप्त|കിട്ടി|ലഭിച്ചു|পেয়েছি|ପାଇଲି)\D{0,25}(\d+(?:\.\d+)?)/i
+    /(?:received|paid|got|only|मिले|प्राप्त|കിട്ടി|ലഭിച്ചു|পেয়েছি|ପାଇଲି)\D{0,25}(\d+(?:\.\d+)?)/i,
+    /(\d+(?:\.\d+)?)\s*(?:rupees?|रुपये|രൂപ|টাকা|ଟଙ୍କା)?\D{0,15}(?:मिले|प्राप्त|കിട്ടി|ലഭിച്ചു|পেয়েছি|ପାଇଲି)/i
   ]);
   if (hours === null || wage === null || paid === null || wage < 0 || paid < 0 || hours <= 0) return null;
   const earned = wage;
@@ -138,7 +148,7 @@ function parseEntry(text) {
 function renderPreview(record) {
   const pending = Math.max(0, record.earned - record.paid);
   preview.hidden = false;
-  preview.innerHTML = `<h3>Check your workday</h3><div class="preview-grid"><div class="preview-item"><span>Hours worked</span><strong>${record.hours} hours</strong></div><div class="preview-item"><span>Today's wage</span><strong>${money(record.earned)}</strong></div><div class="preview-item"><span>Received</span><strong>${money(record.paid)}</strong></div><div class="preview-item"><span>${pending > 0 ? "Still owed" : "Balance"}</span><strong class="${pending > 0 ? "preview-pending" : ""}">${money(pending)}</strong></div></div><div class="preview-actions"><button class="edit-record" id="edit-record">Change details</button><button class="confirm-record" id="confirm-record">Yes, save it</button></div>`;
+  preview.innerHTML = `<h3>${tr("checkWorkday")}</h3><div class="preview-grid"><div class="preview-item"><span>${tr("hoursWorked")}</span><strong>${new Intl.NumberFormat(i18n.locale).format(record.hours)}</strong></div><div class="preview-item"><span>${tr("todaysWage")}</span><strong>${money(record.earned)}</strong></div><div class="preview-item"><span>${tr("amountReceived")}</span><strong>${money(record.paid)}</strong></div><div class="preview-item"><span>${pending > 0 ? tr("stillOwedPreview") : tr("balance")}</span><strong class="${pending > 0 ? "preview-pending" : ""}">${money(pending)}</strong></div></div><div class="preview-actions"><button class="edit-record" id="edit-record">${tr("changeDetails")}</button><button class="confirm-record" id="confirm-record">${tr("confirmSave")}</button></div>`;
   preview.querySelector("#edit-record").addEventListener("click", () => {
     preview.hidden = true;
     input.focus();
@@ -151,20 +161,21 @@ function renderPreview(record) {
     preview.hidden = true;
     input.value = "";
     pendingRecord = null;
-    showToast("Workday saved. Your record is up to date.");
+    showToast(tr("savedRecord"));
   });
 }
 
 document.getElementById("sample-button").addEventListener("click", () => {
-  input.value = "I worked 8 hours today. My daily wage is 800 rupees, and I received 500.";
+  input.value = tr("sampleEntry");
   input.focus();
 });
 
 document.getElementById("review-button").addEventListener("click", () => {
   const record = parseEntry(input.value);
   if (!record) {
+    pendingRecord = null;
     preview.hidden = false;
-    preview.innerHTML = `<p class="preview-error">I need your hours, daily wage and amount received. Try: “I worked 8 hours. My daily wage is 800 rupees, and I received 500.”</p>`;
+    preview.innerHTML = `<p class="preview-error">${tr("invalidEntry")}</p>`;
     return;
   }
   pendingRecord = record;
@@ -178,7 +189,7 @@ document.getElementById("show-all").addEventListener("click", () => {
 
 function setRecording(isRecording, message) {
   micButton.classList.toggle("listening", isRecording);
-  micButton.setAttribute("aria-label", isRecording ? "Stop voice recording" : "Start voice recording");
+  micButton.setAttribute("aria-label", tr(isRecording ? "stopRecording" : "startRecording"));
   recordingStatus.classList.toggle("is-listening", isRecording);
   recordingStatus.textContent = message;
 }
@@ -188,21 +199,21 @@ if (SpeechRecognition) {
   recognition = new SpeechRecognition();
   recognition.continuous = false;
   recognition.interimResults = true;
-  recognition.onstart = () => setRecording(true, "Listening... speak clearly");
+  recognition.onstart = () => setRecording(true, tr("listening"));
   recognition.onresult = (event) => {
     let transcript = "";
     for (let index = 0; index < event.results.length; index += 1) transcript += event.results[index][0].transcript;
     input.value = transcript;
   };
   recognition.onerror = (event) => {
-    setRecording(false, event.error === "not-allowed" ? "Microphone permission was denied" : "Voice input stopped. You can type instead.");
+    setRecording(false, event.error === "not-allowed" ? tr("voiceDenied") : tr("voiceFailed"));
   };
-  recognition.onend = () => setRecording(false, "Tap the mic to speak, or type here");
+  recognition.onend = () => setRecording(false, tr("tapMic"));
 }
 
 micButton.addEventListener("click", () => {
   if (!recognition) {
-    showToast("Voice input is not supported here. Type your work details instead.");
+    showToast(tr("voiceUnsupported"));
     return;
   }
   try {
@@ -210,12 +221,12 @@ micButton.addEventListener("click", () => {
     if (micButton.classList.contains("listening")) recognition.stop();
     else recognition.start();
   } catch (error) {
-    if (error.name === "InvalidStateError") showToast("Voice input is already listening.");
+    if (error.name === "InvalidStateError") showToast(tr("voiceAlreadyListening"));
     else throw error;
   }
 });
 
-function answerQuestion(question) {
+function answerQuestionEnglish(question) {
   const q = question.toLowerCase();
   const outstanding = records.reduce((sum, record) => sum + Math.max(0, record.earned - record.paid), 0);
   if (/(pending|owed|due|बाकी|कितना|കുടിശ്ശിക|বাকি|ବାକି)/i.test(q)) {
@@ -238,10 +249,42 @@ function answerQuestion(question) {
   return `You have ${records.length} saved workday records and ${money(outstanding)} in pending wages. Try asking “How much is pending?” or “How many days did I work this week?”`;
 }
 
+function answerQuestion(question) {
+  if (i18n.language === "en-IN") return answerQuestionEnglish(question);
+  const q = question.toLowerCase();
+  const outstanding = records.reduce((sum, record) => sum + Math.max(0, record.earned - record.paid), 0);
+  const includesQueryTerm = (key) => i18n.translate(key).some((term) => q.includes(term));
+  if (includesQueryTerm("queryPending")) {
+    const amount = monthRecords().reduce((sum, record) => sum + Math.max(0, record.earned - record.paid), 0);
+    return tr("pendingAnswer", { amount: money(amount), total: money(outstanding) });
+  }
+  if (includesQueryTerm("queryDays")) {
+    const lastWeek = includesQueryTerm("queryLastWeek");
+    const weekStart = new Date(today);
+    weekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7) - (lastWeek ? 7 : 0));
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekStart.getDate() + 6);
+    if (!lastWeek) weekEnd.setTime(today.getTime());
+    const days = records.filter((record) => {
+      const date = new Date(`${record.date}T00:00:00`);
+      return date >= weekStart && date <= weekEnd;
+    }).length;
+    return tr(days === 1 ? "daysAnswerOne" : "daysAnswerMany", {
+      count: new Intl.NumberFormat(i18n.locale).format(days),
+      period: tr(lastWeek ? "lastWeek" : "thisWeek"),
+      month: new Intl.NumberFormat(i18n.locale).format(monthRecords().length)
+    });
+  }
+  return tr("generalAnswer", {
+    records: new Intl.NumberFormat(i18n.locale).format(records.length),
+    amount: money(outstanding)
+  });
+}
+
 document.getElementById("ask-button").addEventListener("click", () => {
   const question = document.getElementById("question-input").value.trim();
   if (!question) {
-    showToast("Type a question about your wages or workdays.");
+    showToast(tr("emptyQuestion"));
     return;
   }
   const answer = answerQuestion(question);
@@ -260,12 +303,26 @@ document.getElementById("question-input").addEventListener("keydown", (event) =>
   if (event.key === "Enter") document.getElementById("ask-button").click();
 });
 
+languageSelect.addEventListener("change", () => {
+  i18n.applyLanguage(languageSelect.value);
+  dateLabel.textContent = new Intl.DateTimeFormat(i18n.locale, { weekday: "short", day: "numeric", month: "short" }).format(today);
+  document.getElementById("reminder-label").textContent = tr(reminderToggle.checked ? "reminderOn" : "reminderOff");
+  document.getElementById("answer-box").hidden = true;
+  document.getElementById("answer-box").textContent = "";
+  if (!micButton.classList.contains("listening")) recordingStatus.textContent = tr("tapToSpeak");
+  if (!preview.hidden) {
+    if (pendingRecord) renderPreview(pendingRecord);
+    else preview.hidden = true;
+  }
+  render();
+});
+
 document.getElementById("export-button").addEventListener("click", () => {
   if (records.length === 0) {
-    showToast("Add a workday record before downloading your report.");
+    showToast(tr("reportEmpty"));
     return;
   }
-  const rows = [["Date", "Hours worked", "Wage earned (INR)", "Amount received (INR)", "Pending (INR)"]];
+  const rows = [[tr("csvDate"), tr("csvHours"), tr("csvEarned"), tr("csvReceived"), tr("csvPending")]];
   [...records].sort((a, b) => a.date.localeCompare(b.date)).forEach((record) => rows.push([
     record.date,
     record.hours,
@@ -286,11 +343,11 @@ document.getElementById("export-button").addEventListener("click", () => {
 
 const reminderToggle = document.getElementById("reminder-toggle");
 reminderToggle.checked = localStorage.getItem(REMINDER_KEY) === "true";
-document.getElementById("reminder-label").textContent = reminderToggle.checked ? "Daily reminder on" : "Daily reminder off";
+document.getElementById("reminder-label").textContent = tr(reminderToggle.checked ? "reminderOn" : "reminderOff");
 reminderToggle.addEventListener("change", () => {
   localStorage.setItem(REMINDER_KEY, String(reminderToggle.checked));
-  document.getElementById("reminder-label").textContent = reminderToggle.checked ? "Daily reminder on" : "Daily reminder off";
-  showToast(reminderToggle.checked ? "Reminder preference saved on this device." : "Daily reminder turned off.");
+  document.getElementById("reminder-label").textContent = tr(reminderToggle.checked ? "reminderOn" : "reminderOff");
+  showToast(tr(reminderToggle.checked ? "reminderSaved" : "reminderDisabled"));
 });
 
 const helpDialog = document.getElementById("help-dialog");
