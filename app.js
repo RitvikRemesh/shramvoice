@@ -1,5 +1,7 @@
 const STORAGE_KEY = "shramvoice.records.v1";
 const REMINDER_KEY = "shramvoice.reminder.v1";
+const REMINDER_TIME_KEY = "shramvoice.reminder.time.v1";
+const REMINDER_LAST_SENT_KEY = "shramvoice.reminder.last-sent.v1";
 const today = new Date();
 const dateLabel = document.getElementById("today-label");
 const input = document.getElementById("voice-input");
@@ -14,6 +16,8 @@ let recognition = null;
 let toastTimer;
 let showAllRecords = false;
 let editingRecordId = null;
+let reminderTimer = null;
+let reminderStatusKey = null;
 
 languageSelect.value = i18n.language;
 dateLabel.textContent = new Intl.DateTimeFormat(i18n.locale, { weekday: "short", day: "numeric", month: "short" }).format(today);
@@ -421,6 +425,7 @@ languageSelect.addEventListener("change", () => {
   i18n.applyLanguage(languageSelect.value);
   dateLabel.textContent = new Intl.DateTimeFormat(i18n.locale, { weekday: "short", day: "numeric", month: "short" }).format(today);
   document.getElementById("reminder-label").textContent = tr(reminderToggle.checked ? "reminderOn" : "reminderOff");
+  if (reminderStatusKey) updateReminderStatus(reminderStatusKey);
   document.getElementById("answer-box").hidden = true;
   document.getElementById("answer-box").textContent = "";
   if (!micButton.classList.contains("listening")) recordingStatus.textContent = tr("tapToSpeak");
@@ -462,12 +467,158 @@ document.getElementById("export-button").addEventListener("click", () => {
 });
 
 const reminderToggle = document.getElementById("reminder-toggle");
+const reminderTimeInput = document.getElementById("reminder-time");
+const reminderStatus = document.getElementById("reminder-status");
 reminderToggle.checked = localStorage.getItem(REMINDER_KEY) === "true";
-document.getElementById("reminder-label").textContent = tr(reminderToggle.checked ? "reminderOn" : "reminderOff");
-reminderToggle.addEventListener("change", () => {
-  localStorage.setItem(REMINDER_KEY, String(reminderToggle.checked));
+const savedReminderTime = localStorage.getItem(REMINDER_TIME_KEY);
+if (savedReminderTime && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(savedReminderTime)) {
+  reminderTimeInput.value = savedReminderTime;
+} else {
+  reminderTimeInput.value = "19:00";
+}
+
+function reminderTimeLabel() {
+  const [hours, minutes] = reminderTimeInput.value.split(":").map(Number);
+  const time = new Date();
+  time.setHours(hours, minutes, 0, 0);
+  return new Intl.DateTimeFormat(i18n.locale, { hour: "numeric", minute: "2-digit" }).format(time);
+}
+
+function updateReminderStatus(key) {
+  reminderStatusKey = key;
+  reminderStatus.textContent = key ? tr(key, { time: reminderTimeLabel() }) : "";
+}
+
+function updateReminderLabel() {
   document.getElementById("reminder-label").textContent = tr(reminderToggle.checked ? "reminderOn" : "reminderOff");
-  showToast(tr(reminderToggle.checked ? "reminderSaved" : "reminderDisabled"));
+}
+
+function clearReminderTimer() {
+  if (reminderTimer !== null) {
+    clearTimeout(reminderTimer);
+    reminderTimer = null;
+  }
+}
+
+function disableReminder(statusKey) {
+  reminderToggle.checked = false;
+  localStorage.setItem(REMINDER_KEY, "false");
+  clearReminderTimer();
+  updateReminderLabel();
+  updateReminderStatus(statusKey);
+  showToast(tr(statusKey));
+}
+
+function scheduleReminder() {
+  clearReminderTimer();
+  if (!reminderToggle.checked) return;
+  if (!("Notification" in window)) {
+    disableReminder("reminderNoSupport");
+    return;
+  }
+  if (Notification.permission !== "granted") {
+    disableReminder(Notification.permission === "denied" ? "reminderPermissionDenied" : "reminderPermissionRequired");
+    return;
+  }
+
+  const [hours, minutes] = reminderTimeInput.value.split(":").map(Number);
+  const now = new Date();
+  const nextReminder = new Date(now);
+  nextReminder.setHours(hours, minutes, 0, 0);
+  const todayKey = localDate(now);
+  if (nextReminder <= now) {
+    if (localStorage.getItem(REMINDER_LAST_SENT_KEY) === todayKey) {
+      nextReminder.setDate(nextReminder.getDate() + 1);
+    } else {
+      nextReminder.setTime(now.getTime());
+    }
+  }
+
+  reminderTimer = setTimeout(() => {
+    const sentToday = localStorage.getItem(REMINDER_LAST_SENT_KEY) === localDate(new Date());
+    if (!reminderToggle.checked || sentToday) {
+      scheduleReminder();
+      return;
+    }
+    try {
+      const notification = new Notification(tr("notificationTitle"), {
+        body: tr("notificationBody"),
+        tag: "shramvoice-daily-reminder"
+      });
+      notification.onclick = () => {
+        window.focus();
+        document.getElementById("voice-input").focus();
+        notification.close();
+      };
+      localStorage.setItem(REMINDER_LAST_SENT_KEY, localDate(new Date()));
+      reminderTimer = null;
+      scheduleReminder();
+    } catch (error) {
+      console.error("Could not display the ShramVoice reminder notification.", error);
+      disableReminder("reminderPermissionError");
+    }
+  }, Math.max(0, nextReminder.getTime() - now.getTime()));
+}
+
+async function enableReminder() {
+  if (!("Notification" in window)) {
+    disableReminder("reminderNoSupport");
+    return;
+  }
+
+  let permission = Notification.permission;
+  if (permission === "default") {
+    try {
+      permission = await Notification.requestPermission();
+    } catch (error) {
+      console.error("Could not request notification permission.", error);
+      disableReminder("reminderPermissionError");
+      return;
+    }
+  }
+  if (permission !== "granted") {
+    disableReminder(permission === "denied" ? "reminderPermissionDenied" : "reminderPermissionRequired");
+    return;
+  }
+
+  localStorage.setItem(REMINDER_KEY, "true");
+  updateReminderLabel();
+  updateReminderStatus("reminderScheduled");
+  scheduleReminder();
+  showToast(tr("reminderEnabled", { time: reminderTimeLabel() }));
+}
+
+updateReminderLabel();
+if (reminderToggle.checked) {
+  if (!("Notification" in window)) {
+    disableReminder("reminderNoSupport");
+  } else if (Notification.permission === "granted") {
+    updateReminderStatus("reminderScheduled");
+    scheduleReminder();
+  } else {
+    disableReminder(Notification.permission === "denied" ? "reminderPermissionDenied" : "reminderPermissionRequired");
+  }
+}
+reminderToggle.addEventListener("change", () => {
+  if (reminderToggle.checked) {
+    enableReminder();
+  } else {
+    localStorage.setItem(REMINDER_KEY, "false");
+    clearReminderTimer();
+    updateReminderLabel();
+    updateReminderStatus(null);
+    showToast(tr("reminderDisabled"));
+  }
+});
+
+reminderTimeInput.addEventListener("change", () => {
+  if (!reminderTimeInput.value) return;
+  localStorage.setItem(REMINDER_TIME_KEY, reminderTimeInput.value);
+  if (reminderToggle.checked) {
+    updateReminderStatus("reminderScheduled");
+    scheduleReminder();
+  }
+  showToast(tr("reminderTimeSaved", { time: reminderTimeLabel() }));
 });
 
 const helpDialog = document.getElementById("help-dialog");

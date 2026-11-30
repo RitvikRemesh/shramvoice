@@ -170,6 +170,11 @@ h1, h2 { font-family: Manrope, sans-serif; letter-spacing: -.7px; }
 .reminder-toggle input:checked + .toggle-track { background: var(--green); }
 .reminder-toggle input:checked + .toggle-track::after { transform: translateX(13px); }
 .reminder-toggle input:focus-visible + .toggle-track { outline: 2px solid #7b9d65; outline-offset: 2px; }
+.reminder-settings { align-items: center; display: flex; gap: 8px; margin-top: 11px; }
+.reminder-settings label { color: #71806d; font-size: 8px; }
+.reminder-settings input { background: rgba(255,255,255,.7); border: 1px solid #dfe4d5; border-radius: 5px; color: #40563e; font-size: 9px; padding: 4px 6px; }
+.reminder-info, .reminder-status { color: #7e8878; font-size: 8px; line-height: 1.4; margin: 7px 0 0; }
+.reminder-status { color: #9c5738; }
 .page-footer { color: #a1a79f; display: flex; font-size: 8px; justify-content: space-between; padding: 19px 1px 0; }
 .toast { background: #203d2d; border-radius: 7px; bottom: 20px; color: #fff; font-size: 11px; left: 50%; opacity: 0; padding: 11px 16px; pointer-events: none; position: fixed; transform: translate(-50%, 8px); transition: opacity .2s, transform .2s; z-index: 5; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
