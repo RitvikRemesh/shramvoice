@@ -32,7 +32,7 @@ const translations = {
     footerMadeFor: "Made for the people who build our tomorrow.", footerDignity: "श्रम की गरिमा · Dignity in every day's work",
     quickGuide: "A QUICK GUIDE", helpTitle: "Your work, remembered.",
     helpBodyOne: "Tell ShramVoice how many hours you worked, your agreed daily wage and how much you received. Check the details, then confirm to save them on this device.",
-    helpBodyTwo: "You can ask questions or download your wage book as a CSV report at any time.", gotIt: "Got it", close: "Close",
+    helpBodyTwo: "Ask about wages, share this month's summary with your employer, or download a CSV report.", gotIt: "Got it", close: "Close",
     invalidEntry: "I need your hours, daily wage and amount received. Try: “I worked 8 hours. My daily wage is 800 rupees, and I received 500.”",
     checkWorkday: "Check your workday", hoursWorked: "Hours worked", todaysWage: "Today's wage", amountReceived: "Received",
     totalEarned: "Total earned", dailyWagePreview: "Daily wage", overtimePayPreview: "Agreed overtime pay",
@@ -87,7 +87,7 @@ const translations = {
     footerMadeFor: "നാളെയെ പണിയുന്ന തൊഴിലാളികൾക്കായി.", footerDignity: "അധ്വാനത്തിന് മാന്യത · ഓരോ ദിവസത്തെ ജോലിക്കും ആദരം",
     quickGuide: "ചെറിയൊരു വഴികാട്ടി", helpTitle: "നിങ്ങളുടെ ജോലി ഇനി മറക്കില്ല.",
     helpBodyOne: "എത്ര മണിക്കൂർ ജോലി ചെയ്തു, ദിവസക്കൂലി എത്രയാണ്, എത്ര രൂപ ലഭിച്ചു എന്നിവ ശ്രംവോയ്സിനോട് പറയൂ. വിവരങ്ങൾ പരിശോധിച്ച ശേഷം ഉറപ്പാക്കി ഈ ഉപകരണത്തിൽ സേവ് ചെയ്യാം.",
-    helpBodyTwo: "എപ്പോൾ വേണമെങ്കിലും കൂലിയെക്കുറിച്ച് ചോദിക്കാം, അല്ലെങ്കിൽ കൂലി പുസ്തകം CSV റിപ്പോർട്ടായി ഡൗൺലോഡ് ചെയ്യാം.", gotIt: "ശരി", close: "അടയ്ക്കുക",
+    helpBodyTwo: "കൂലിയെക്കുറിച്ച് ചോദിക്കാം, ഈ മാസത്തെ സംഗ്രഹം തൊഴിലുടമയുമായി പങ്കിടാം, അല്ലെങ്കിൽ CSV റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യാം.", gotIt: "ശരി", close: "അടയ്ക്കുക",
     invalidEntry: "ജോലി സമയം, ദിവസക്കൂലി, ലഭിച്ച തുക എന്നിവ പറയൂ. ഉദാഹരണം: ഇന്ന് 8 മണിക്കൂർ ജോലി ചെയ്തു. ദിവസക്കൂലി 800 രൂപ, 500 രൂപ ലഭിച്ചു.",
     checkWorkday: "ജോലി ദിവസത്തിന്റെ കണക്ക് പരിശോധിക്കൂ", hoursWorked: "ജോലി സമയം", todaysWage: "ഇന്നത്തെ കൂലി", amountReceived: "ലഭിച്ചത്",
     stillOwedPreview: "ഇനി ലഭിക്കാനുള്ളത്", balance: "ബാക്കി", changeDetails: "വിവരങ്ങൾ മാറ്റുക", confirmSave: "അതെ, സേവ് ചെയ്യൂ",
@@ -132,7 +132,7 @@ const translations = {
     footerMadeFor: "उन लोगों के लिए जो हमारा कल बनाते हैं।", footerDignity: "श्रम की गरिमा · हर दिन के काम का सम्मान",
     quickGuide: "एक छोटी गाइड", helpTitle: "आपका काम, अब याद रहेगा।",
     helpBodyOne: "श्रमवॉइस को बताएँ कि आपने कितने घंटे काम किया, आपकी तय दिहाड़ी कितनी है और कितने पैसे मिले। जानकारी जाँचें, फिर पुष्टि करके इस डिवाइस पर सेव करें।",
-    helpBodyTwo: "कभी भी मज़दूरी के बारे में पूछें या अपनी मज़दूरी डायरी CSV रिपोर्ट के रूप में डाउनलोड करें।", gotIt: "समझ गया", close: "बंद करें",
+    helpBodyTwo: "मज़दूरी पूछें, इस महीने का हिसाब नियोक्ता से साझा करें या CSV रिपोर्ट डाउनलोड करें।", gotIt: "समझ गया", close: "बंद करें",
     invalidEntry: "काम के घंटे, दिहाड़ी और मिली रकम बताएँ। उदाहरण: आज 8 घंटे काम किया। दिहाड़ी 800 रुपये है और 500 रुपये मिले।",
     checkWorkday: "अपने काम के दिन का हिसाब जाँचें", hoursWorked: "काम के घंटे", todaysWage: "आज की दिहाड़ी", amountReceived: "मिले",
     stillOwedPreview: "अभी मिलने हैं", balance: "बाकी", changeDetails: "जानकारी बदलें", confirmSave: "हाँ, सेव करें",
@@ -177,7 +177,7 @@ const translations = {
     footerMadeFor: "যাঁরা আমাদের আগামীকাল গড়েন, তাঁদের জন্য।", footerDignity: "শ্রমের মর্যাদা · প্রতিদিনের কাজের সম্মান",
     quickGuide: "সহজ নির্দেশিকা", helpTitle: "আপনার কাজ, মনে রাখা হলো।",
     helpBodyOne: "কত ঘণ্টা কাজ করেছেন, ঠিক হওয়া দৈনিক মজুরি কত এবং কত টাকা পেয়েছেন, শ্রমভয়েসকে বলুন। তথ্য যাচাই করে নিশ্চিত করলে এই ডিভাইসে সেভ হবে।",
-    helpBodyTwo: "যেকোনো সময় মজুরি নিয়ে প্রশ্ন করুন বা CSV রিপোর্ট হিসেবে মজুরির খাতা ডাউনলোড করুন।", gotIt: "বুঝেছি", close: "বন্ধ করুন",
+    helpBodyTwo: "মজুরি নিয়ে প্রশ্ন করুন, এই মাসের হিসাব নিয়োগকর্তার সঙ্গে শেয়ার করুন অথবা CSV রিপোর্ট ডাউনলোড করুন।", gotIt: "বুঝেছি", close: "বন্ধ করুন",
     invalidEntry: "কাজের ঘণ্টা, দৈনিক মজুরি আর কত পেয়েছেন তা বলুন। যেমন: আজ 8 ঘণ্টা কাজ করেছি। দৈনিক মজুরি 800 টাকা, পেয়েছি 500 টাকা।",
     checkWorkday: "আজকের কাজের হিসাব দেখুন", hoursWorked: "কাজের ঘণ্টা", todaysWage: "আজকের মজুরি", amountReceived: "পেয়েছেন",
     stillOwedPreview: "এখনও পাওনা", balance: "বাকি", changeDetails: "তথ্য বদলান", confirmSave: "হ্যাঁ, সেভ করুন",
@@ -222,7 +222,7 @@ const translations = {
     footerMadeFor: "ଆମ ଆସନ୍ତାକାଲି ଗଢ଼ୁଥିବା ଲୋକଙ୍କ ପାଇଁ।", footerDignity: "ଶ୍ରମର ମର୍ଯ୍ୟାଦା · ପ୍ରତିଦିନର କାମକୁ ସମ୍ମାନ",
     quickGuide: "ଏକ ସହଜ ମାର୍ଗଦର୍ଶିକା", helpTitle: "ଆପଣଙ୍କ କାମ, ଏବେ ମନେ ରହିବ।",
     helpBodyOne: "କେତେ ଘଣ୍ଟା କାମ କଲେ, ଦୈନିକ ମଜୁରି କେତେ ଏବଂ କେତେ ଟଙ୍କା ପାଇଲେ, ଶ୍ରମଭଏସ୍‌କୁ କୁହନ୍ତୁ। ବିବରଣୀ ଯାଞ୍ଚ କରି ନିଶ୍ଚିତ କଲେ ଏହି ଡିଭାଇସ୍‌ରେ ସେଭ୍ ହେବ।",
-    helpBodyTwo: "ଯେକୌଣସି ସମୟରେ ମଜୁରି ବିଷୟରେ ପଚାରନ୍ତୁ କିମ୍ବା ମଜୁରି ଖାତାକୁ CSV ରିପୋର୍ଟ ଭାବେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ।", gotIt: "ବୁଝିଲି", close: "ବନ୍ଦ କରନ୍ତୁ",
+    helpBodyTwo: "ମଜୁରି ବିଷୟରେ ପଚାରନ୍ତୁ, ଏହି ମାସର ହିସାବ ନିଯୁକ୍ତିଦାତାଙ୍କ ସହ ସେୟାର୍ କରନ୍ତୁ କିମ୍ବା CSV ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ।", gotIt: "ବୁଝିଲି", close: "ବନ୍ଦ କରନ୍ତୁ",
     invalidEntry: "କାମ ଘଣ୍ଟା, ଦୈନିକ ମଜୁରି ଓ କେତେ ପାଇଲେ କୁହନ୍ତୁ। ଉଦାହରଣ: ଆଜି 8 ଘଣ୍ଟା କାମ କଲି। ମଜୁରି 800 ଟଙ୍କା, 500 ଟଙ୍କା ପାଇଲି।",
     checkWorkday: "ଆଜିର କାମ ହିସାବ ଯାଞ୍ଚ କରନ୍ତୁ", hoursWorked: "କାମ ଘଣ୍ଟା", todaysWage: "ଆଜିର ମଜୁରି", amountReceived: "ପାଇଛନ୍ତି",
     stillOwedPreview: "ଏବେ ବି ମିଳିବାକୁ ଅଛି", balance: "ବାକି", changeDetails: "ବିବରଣୀ ବଦଳାନ୍ତୁ", confirmSave: "ହଁ, ସେଭ୍ କରନ୍ତୁ",
@@ -494,7 +494,133 @@ const localizedCloudStrings = {
     cloudSyncPending: "ଏହି ଡିଭାଇସ୍‌ରେ ସେଭ୍ ହେଲା। ଅନଲାଇନ୍ ହେଲେ କ୍ଲାଉଡ୍ ସିଙ୍କ୍ ପୁଣି ଚେଷ୍ଟା ହେବ।"
   }
 };
+const localizedShareStrings = {
+  "en-IN": {
+    shareSummary: "Share summary", shareDialogTitle: "Share a wage summary",
+    shareDialogIntro: "Review this monthly summary before sharing it with your employer.",
+    shareDisclaimerNote: "This is a summary of your personal records, not an official payslip.",
+    shareViaWhatsApp: "Open WhatsApp", copyShareMessage: "Copy message", shareMessage: "Wage summary message",
+    shareNoData: "No confirmed workday records for this month yet.",
+    shareMessageTitle: "Wage summary — {month}",
+    shareMessageGreeting: "Hello, here is the wage summary I recorded for {month}.",
+    shareWorkdays: "Workdays recorded: {count}", shareEarned: "Wages earned this month: {amount}",
+    shareReceived: "Amount received this month: {amount}", sharePendingMonth: "Pending for this month: {amount}",
+    sharePendingAll: "Pending across all saved records: {amount}",
+    shareDisclaimer: "This summary reflects my personal records and is not an official payslip.",
+    shareWhatsAppOpened: "WhatsApp opened with a draft. Review it before sending.",
+    shareCopied: "Message copied. Paste it into WhatsApp or another app.",
+    shareCopyFailed: "Could not copy the message. Select and copy the text above."
+  },
+  "ml-IN": {
+    shareSummary: "സംഗ്രഹം പങ്കിടുക", shareDialogTitle: "കൂലി സംഗ്രഹം പങ്കിടുക",
+    shareDialogIntro: "തൊഴിലുടമയുമായി പങ്കിടുന്നതിന് മുമ്പ് ഈ മാസത്തെ സംഗ്രഹം പരിശോധിക്കുക.",
+    shareDisclaimerNote: "ഇത് നിങ്ങളുടെ വ്യക്തിഗത രേഖകളുടെ സംഗ്രഹമാണ്; ഔദ്യോഗിക ശമ്പള സ്ലിപ്പല്ല.",
+    shareViaWhatsApp: "WhatsApp തുറക്കുക", copyShareMessage: "സന്ദേശം പകർത്തുക", shareMessage: "കൂലി സംഗ്രഹ സന്ദേശം",
+    shareNoData: "ഈ മാസത്തേക്ക് സ്ഥിരീകരിച്ച ജോലി രേഖകളൊന്നുമില്ല.",
+    shareMessageTitle: "{month} ലെ കൂലി സംഗ്രഹം",
+    shareMessageGreeting: "നമസ്കാരം, {month} ലെ ഞാൻ രേഖപ്പെടുത്തിയ കൂലി സംഗ്രഹം ഇതാ.",
+    shareWorkdays: "രേഖപ്പെടുത്തിയ ജോലി ദിവസങ്ങൾ: {count}", shareEarned: "ഈ മാസം കിട്ടേണ്ട കൂലി: {amount}",
+    shareReceived: "ഈ മാസം ലഭിച്ച തുക: {amount}", sharePendingMonth: "ഈ മാസത്തെ കുടിശ്ശിക: {amount}",
+    sharePendingAll: "എല്ലാ രേഖകളിലെയും കുടിശ്ശിക: {amount}",
+    shareDisclaimer: "ഈ സംഗ്രഹം എന്റെ വ്യക്തിഗത രേഖകളെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്; ഔദ്യോഗിക ശമ്പള സ്ലിപ്പല്ല.",
+    shareWhatsAppOpened: "WhatsApp-ൽ സന്ദേശത്തിന്റെ കരട് തുറന്നു. അയയ്ക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുക.",
+    shareCopied: "സന്ദേശം പകർത്തി. WhatsApp-ലോ മറ്റൊരു ആപ്പിലോ ഒട്ടിക്കാം.",
+    shareCopyFailed: "സന്ദേശം പകർത്താനായില്ല. മുകളിലെ എഴുത്ത് തിരഞ്ഞെടുത്ത് പകർത്തുക."
+  },
+  "hi-IN": {
+    shareSummary: "हिसाब साझा करें", shareDialogTitle: "मज़दूरी का हिसाब साझा करें",
+    shareDialogIntro: "नियोक्ता के साथ साझा करने से पहले इस महीने का हिसाब जाँच लें।",
+    shareDisclaimerNote: "यह आपके निजी रिकॉर्ड का सार है, आधिकारिक वेतन-पर्ची नहीं।",
+    shareViaWhatsApp: "WhatsApp खोलें", copyShareMessage: "संदेश कॉपी करें", shareMessage: "मज़दूरी के हिसाब का संदेश",
+    shareNoData: "इस महीने के लिए कोई पक्का किया हुआ काम का रिकॉर्ड नहीं है।",
+    shareMessageTitle: "{month} का मज़दूरी हिसाब",
+    shareMessageGreeting: "नमस्ते, {month} के लिए मेरा दर्ज किया हुआ मज़दूरी हिसाब यह है।",
+    shareWorkdays: "दर्ज काम के दिन: {count}", shareEarned: "इस महीने की कुल कमाई: {amount}",
+    shareReceived: "इस महीने मिली रकम: {amount}", sharePendingMonth: "इस महीने की बाकी मज़दूरी: {amount}",
+    sharePendingAll: "सभी रिकॉर्ड में बाकी मज़दूरी: {amount}",
+    shareDisclaimer: "यह सार मेरे निजी रिकॉर्ड पर आधारित है, आधिकारिक वेतन-पर्ची नहीं।",
+    shareWhatsAppOpened: "WhatsApp में संदेश का मसौदा खुला है। भेजने से पहले जाँच लें।",
+    shareCopied: "संदेश कॉपी हुआ। इसे WhatsApp या किसी दूसरे ऐप में पेस्ट करें।",
+    shareCopyFailed: "संदेश कॉपी नहीं हुआ। ऊपर का टेक्स्ट चुनकर कॉपी करें।"
+  },
+  "bn-IN": {
+    shareSummary: "হিসাব শেয়ার করুন", shareDialogTitle: "মজুরির হিসাব শেয়ার করুন",
+    shareDialogIntro: "নিয়োগকর্তার সঙ্গে শেয়ার করার আগে এই মাসের হিসাব দেখে নিন।",
+    shareDisclaimerNote: "এটি আপনার ব্যক্তিগত নথির সারাংশ, সরকারি বেতন স্লিপ নয়।",
+    shareViaWhatsApp: "WhatsApp খুলুন", copyShareMessage: "বার্তা কপি করুন", shareMessage: "মজুরির হিসাবের বার্তা",
+    shareNoData: "এই মাসে নিশ্চিত করা কোনো কাজের নথি নেই।",
+    shareMessageTitle: "{month}-এর মজুরির হিসাব",
+    shareMessageGreeting: "নমস্কার, {month}-এর জন্য আমার নথিভুক্ত মজুরির হিসাব এখানে দিলাম।",
+    shareWorkdays: "নথিভুক্ত কাজের দিন: {count}", shareEarned: "এই মাসে মোট প্রাপ্য মজুরি: {amount}",
+    shareReceived: "এই মাসে পাওয়া টাকা: {amount}", sharePendingMonth: "এই মাসে বাকি মজুরি: {amount}",
+    sharePendingAll: "সব নথিতে বাকি মজুরি: {amount}",
+    shareDisclaimer: "এই সারাংশ আমার ব্যক্তিগত নথির ভিত্তিতে তৈরি, সরকারি বেতন স্লিপ নয়।",
+    shareWhatsAppOpened: "WhatsApp-এ বার্তার খসড়া খোলা হয়েছে। পাঠানোর আগে দেখে নিন।",
+    shareCopied: "বার্তা কপি হয়েছে। WhatsApp বা অন্য অ্যাপে পেস্ট করুন।",
+    shareCopyFailed: "বার্তা কপি করা যায়নি। উপরের লেখা বেছে কপি করুন।"
+  },
+  "or-IN": {
+    shareSummary: "ସାରାଂଶ ସେୟାର୍ କରନ୍ତୁ", shareDialogTitle: "ମଜୁରି ସାରାଂଶ ସେୟାର୍ କରନ୍ତୁ",
+    shareDialogIntro: "ନିଯୁକ୍ତିଦାତାଙ୍କ ସହ ସେୟାର୍ କରିବା ପୂର୍ବରୁ ଏହି ମାସର ସାରାଂଶ ଯାଞ୍ଚ କରନ୍ତୁ।",
+    shareDisclaimerNote: "ଏହା ଆପଣଙ୍କ ବ୍ୟକ୍ତିଗତ ରେକର୍ଡର ସାରାଂଶ, ଅଫିସିଆଲ୍ ପେ ସ୍ଲିପ୍ ନୁହେଁ।",
+    shareViaWhatsApp: "WhatsApp ଖୋଲନ୍ତୁ", copyShareMessage: "ବାର୍ତ୍ତା କପି କରନ୍ତୁ", shareMessage: "ମଜୁରି ସାରାଂଶ ବାର୍ତ୍ତା",
+    shareNoData: "ଏହି ମାସ ପାଇଁ ନିଶ୍ଚିତ ହୋଇଥିବା କାମ ରେକର୍ଡ ନାହିଁ।",
+    shareMessageTitle: "{month} ର ମଜୁରି ସାରାଂଶ",
+    shareMessageGreeting: "ନମସ୍କାର, {month} ପାଇଁ ମୁଁ ଲେଖିଥିବା ମଜୁରି ସାରାଂଶ ଏଠାରେ ଦେଉଛି।",
+    shareWorkdays: "ଲେଖାଯାଇଥିବା କାମ ଦିନ: {count}", shareEarned: "ଏହି ମାସର ମୋଟ ମଜୁରି: {amount}",
+    shareReceived: "ଏହି ମାସରେ ପାଇଥିବା ଟଙ୍କା: {amount}", sharePendingMonth: "ଏହି ମାସର ବାକି ମଜୁରି: {amount}",
+    sharePendingAll: "ସମସ୍ତ ରେକର୍ଡର ବାକି ମଜୁରି: {amount}",
+    shareDisclaimer: "ଏହି ସାରାଂଶ ମୋର ବ୍ୟକ୍ତିଗତ ରେକର୍ଡ ଆଧାରିତ, ଅଫିସିଆଲ୍ ପେ ସ୍ଲିପ୍ ନୁହେଁ।",
+    shareWhatsAppOpened: "WhatsApp ରେ ବାର୍ତ୍ତା ଖସଡ଼ା ଖୋଲାଗଲା। ପଠାଇବା ପୂର୍ବରୁ ଯାଞ୍ଚ କରନ୍ତୁ।",
+    shareCopied: "ବାର୍ତ୍ତା କପି ହେଲା। WhatsApp କିମ୍ବା ଅନ୍ୟ ଆପ୍‌ରେ ପେଷ୍ଟ କରନ୍ତୁ।",
+    shareCopyFailed: "ବାର୍ତ୍ତା କପି ହେଲା ନାହିଁ। ଉପର ଲେଖା ଚୟନ କରି କପି କରନ୍ତୁ।"
+  }
+};
 Object.entries(localizedCloudStrings).forEach(([language, strings]) => Object.assign(translations[language], strings));
+Object.entries(localizedShareStrings).forEach(([language, strings]) => Object.assign(translations[language], strings));
+const localizedPwaStrings = {
+  "en-IN": {
+    installApp: "Install", offlineInstallHelp: "For offline use, open ShramVoice over HTTPS or localhost and install it from your browser menu. On iPhone/iPad, use Share → Add to Home Screen.",
+    installAccepted: "Follow your browser's instructions to install ShramVoice.",
+    installDismissed: "Install not completed. You can try again from your browser menu.",
+    installComplete: "ShramVoice is installed.",
+    installFailed: "Could not start installation. Try your browser menu instead.",
+    offlineRegistrationFailed: "Offline setup failed. Open this site over HTTPS or localhost and reload."
+  },
+  "ml-IN": {
+    installApp: "ഇൻസ്റ്റാൾ", offlineInstallHelp: "ഓഫ്‌ലൈനായി ഉപയോഗിക്കാൻ HTTPS അല്ലെങ്കിൽ localhost വഴി ശ്രംവോയ്സ് തുറന്ന് ബ്രൗസർ മെനുവിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക. iPhone/iPad-ൽ Share → Add to Home Screen തിരഞ്ഞെടുക്കുക.",
+    installAccepted: "ശ്രംവോയ്സ് ഇൻസ്റ്റാൾ ചെയ്യാൻ ബ്രൗസറിലെ നിർദ്ദേശങ്ങൾ പാലിക്കുക.",
+    installDismissed: "ഇൻസ്റ്റാൾ ചെയ്തില്ല. പിന്നീട് ബ്രൗസർ മെനുവിൽ നിന്ന് വീണ്ടും ശ്രമിക്കാം.",
+    installComplete: "ശ്രംവോയ്സ് ഇൻസ്റ്റാൾ ചെയ്തു.",
+    installFailed: "ഇൻസ്റ്റാൾ ആരംഭിക്കാനായില്ല. ബ്രൗസർ മെനുവിൽ നിന്ന് ശ്രമിക്കുക.",
+    offlineRegistrationFailed: "ഓഫ്‌ലൈൻ ക്രമീകരണം പരാജയപ്പെട്ടു. HTTPS അല്ലെങ്കിൽ localhost വഴി തുറന്ന് വീണ്ടും ശ്രമിക്കുക."
+  },
+  "hi-IN": {
+    installApp: "इंस्टॉल", offlineInstallHelp: "ऑफ़लाइन उपयोग के लिए ShramVoice को HTTPS या localhost पर खोलें और ब्राउज़र मेन्यू से इंस्टॉल करें। iPhone/iPad पर Share → Add to Home Screen चुनें।",
+    installAccepted: "ShramVoice इंस्टॉल करने के लिए ब्राउज़र के निर्देशों का पालन करें।",
+    installDismissed: "इंस्टॉल पूरा नहीं हुआ। बाद में ब्राउज़र मेन्यू से फिर कोशिश करें।",
+    installComplete: "ShramVoice इंस्टॉल हो गया है।",
+    installFailed: "इंस्टॉलेशन शुरू नहीं हो सका। ब्राउज़र मेन्यू से कोशिश करें।",
+    offlineRegistrationFailed: "ऑफ़लाइन सेटअप विफल हुआ। HTTPS या localhost पर खोलकर फिर लोड करें।"
+  },
+  "bn-IN": {
+    installApp: "ইনস্টল", offlineInstallHelp: "অফলাইনে ব্যবহার করতে HTTPS বা localhost-এ ShramVoice খুলে ব্রাউজার মেনু থেকে ইনস্টল করুন। iPhone/iPad-এ Share → Add to Home Screen বেছে নিন।",
+    installAccepted: "ShramVoice ইনস্টল করতে ব্রাউজারের নির্দেশ অনুসরণ করুন।",
+    installDismissed: "ইনস্টল সম্পূর্ণ হয়নি। পরে ব্রাউজার মেনু থেকে আবার চেষ্টা করুন।",
+    installComplete: "ShramVoice ইনস্টল হয়েছে।",
+    installFailed: "ইনস্টল শুরু করা যায়নি। ব্রাউজার মেনু থেকে চেষ্টা করুন।",
+    offlineRegistrationFailed: "অফলাইন সেটআপ ব্যর্থ হয়েছে। HTTPS বা localhost-এ খুলে আবার লোড করুন।"
+  },
+  "or-IN": {
+    installApp: "ଇନଷ୍ଟଲ୍", offlineInstallHelp: "ଅଫଲାଇନ୍‌ରେ ବ୍ୟବହାର ପାଇଁ HTTPS କିମ୍ବା localhost ରେ ShramVoice ଖୋଲି ବ୍ରାଉଜର୍ ମେନୁରୁ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ। iPhone/iPad ରେ Share → Add to Home Screen ବାଛନ୍ତୁ।",
+    installAccepted: "ShramVoice ଇନଷ୍ଟଲ୍ କରିବାକୁ ବ୍ରାଉଜର୍‌ର ନିର୍ଦ୍ଦେଶ ପାଳନ କରନ୍ତୁ।",
+    installDismissed: "ଇନଷ୍ଟଲ୍ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇନାହିଁ। ପରେ ବ୍ରାଉଜର୍ ମେନୁରୁ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    installComplete: "ShramVoice ଇନଷ୍ଟଲ୍ ହୋଇଛି।",
+    installFailed: "ଇନଷ୍ଟଲ୍ ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ। ବ୍ରାଉଜର୍ ମେନୁରୁ ଚେଷ୍ଟା କରନ୍ତୁ।",
+    offlineRegistrationFailed: "ଅଫଲାଇନ୍ ସେଟଅପ୍ ବିଫଳ। HTTPS କିମ୍ବା localhost ରେ ଖୋଲି ପୁଣି ଲୋଡ୍ କରନ୍ତୁ।"
+  }
+};
+Object.entries(localizedPwaStrings).forEach(([language, strings]) => Object.assign(translations[language], strings));
 Object.entries(localizedDynamicStrings).forEach(([language, strings]) => Object.assign(translations[language], strings));
 
 const languageCodes = Object.keys(translations);

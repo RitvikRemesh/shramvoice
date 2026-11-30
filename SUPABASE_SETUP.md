@@ -9,7 +9,7 @@
 
 ## 2. Connect ShramVoice
 
-1. Serve this folder from a local web server (for example, `python -m http.server 8000`) and open `http://localhost:8000`. Serving from a web origin is preferable to opening the HTML file directly.
+1. Serve this folder from a local web server (for example, `python -m http.server 8000`) and open `http://localhost:8000`. Use HTTPS when hosting publicly. Service workers, offline caching, and app installation require HTTPS or localhost; opening `index.html` directly with `file://` will not enable them.
 2. Open **Account & sync**, enter the Supabase project URL and public anon/publishable key, then save the settings.
 3. Enter a phone number in international format (for example, `+919876543210`), request the SMS code, and verify it.
 
@@ -23,3 +23,8 @@ The public key and session are stored in this browser's local storage. **Never e
 - Example/demo records are never uploaded.
 
 Supabase phone-auth SMS delivery, provider charges/limits, and project configuration are managed in your Supabase account. This frontend does not contain a server-side secret or background push service.
+
+## Install and offline use
+
+- On a supported browser, use the **Install** button when it appears, or choose the browser's install option from its menu. On iPhone/iPad, use **Share → Add to Home Screen**.
+- The app caches its static interface for offline use. Cloud sync still requires an internet connection; wage records remain saved on the device while offline and sync when connected.

@@ -436,6 +436,7 @@ languageSelect.addEventListener("change", () => {
   if (reminderStatusKey) updateReminderStatus(reminderStatusKey);
   document.getElementById("answer-box").hidden = true;
   document.getElementById("answer-box").textContent = "";
+  if (shareDialog.open) refreshEmployerSharePreview();
   if (!micButton.classList.contains("listening")) recordingStatus.textContent = tr("tapToSpeak");
   if (!preview.hidden) {
     if (pendingRecord) renderPreview(pendingRecord);
@@ -472,6 +473,80 @@ document.getElementById("export-button").addEventListener("click", () => {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+});
+
+const shareDialog = document.getElementById("share-dialog");
+const shareMessage = document.getElementById("share-message");
+const shareStatus = document.getElementById("share-status");
+const whatsappShareLink = document.getElementById("share-whatsapp");
+const copyShareButton = document.getElementById("copy-share-message");
+
+function createEmployerShareMessage(monthWorkdays) {
+  const monthLabel = new Intl.DateTimeFormat(i18n.locale, { month: "long", year: "numeric" }).format(today);
+  const totalEarned = monthWorkdays.reduce((sum, record) => sum + record.earned, 0);
+  const totalPaid = monthWorkdays.reduce((sum, record) => sum + record.paid, 0);
+  const pendingThisMonth = monthWorkdays.reduce((sum, record) => sum + Math.max(0, record.earned - record.paid), 0);
+  const pendingAllTime = records
+    .filter((record) => !String(record.id).startsWith("sample-"))
+    .reduce((sum, record) => sum + Math.max(0, record.earned - record.paid), 0);
+  return [
+    tr("shareMessageTitle", { month: monthLabel }),
+    "",
+    tr("shareMessageGreeting", { month: monthLabel }),
+    tr("shareWorkdays", { count: new Intl.NumberFormat(i18n.locale).format(monthWorkdays.length) }),
+    tr("shareEarned", { amount: money(totalEarned) }),
+    tr("shareReceived", { amount: money(totalPaid) }),
+    tr("sharePendingMonth", { amount: money(pendingThisMonth) }),
+    tr("sharePendingAll", { amount: money(pendingAllTime) }),
+    "",
+    tr("shareDisclaimer")
+  ].join("\n");
+}
+
+function refreshEmployerSharePreview() {
+  const monthWorkdays = monthRecords().filter((record) => !String(record.id).startsWith("sample-"));
+  const hasWorkdays = monthWorkdays.length > 0;
+  shareMessage.value = hasWorkdays ? createEmployerShareMessage(monthWorkdays) : tr("shareNoData");
+  copyShareButton.disabled = !hasWorkdays;
+  if (hasWorkdays) {
+    whatsappShareLink.href = `https://wa.me/?text=${encodeURIComponent(shareMessage.value)}`;
+    whatsappShareLink.removeAttribute("aria-disabled");
+    whatsappShareLink.removeAttribute("tabindex");
+  } else {
+    whatsappShareLink.removeAttribute("href");
+    whatsappShareLink.setAttribute("aria-disabled", "true");
+    whatsappShareLink.tabIndex = -1;
+  }
+  shareStatus.textContent = "";
+  shareStatus.classList.remove("error");
+}
+
+document.getElementById("share-button").addEventListener("click", () => {
+  refreshEmployerSharePreview();
+  shareDialog.showModal();
+});
+document.getElementById("close-share").addEventListener("click", () => shareDialog.close());
+whatsappShareLink.addEventListener("click", () => {
+  shareStatus.textContent = tr("shareWhatsAppOpened");
+  shareStatus.classList.remove("error");
+});
+copyShareButton.addEventListener("click", async () => {
+  let copied = false;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard API is unavailable.");
+    await navigator.clipboard.writeText(shareMessage.value);
+    copied = true;
+  } catch (error) {
+    try {
+      shareMessage.focus();
+      shareMessage.select();
+      copied = document.execCommand("copy");
+    } catch (copyError) {
+      copied = false;
+    }
+  }
+  shareStatus.textContent = tr(copied ? "shareCopied" : "shareCopyFailed");
+  shareStatus.classList.toggle("error", !copied);
 });
 
 const reminderToggle = document.getElementById("reminder-toggle");
@@ -633,5 +708,46 @@ const helpDialog = document.getElementById("help-dialog");
 document.getElementById("help-button").addEventListener("click", () => helpDialog.showModal());
 document.getElementById("close-help").addEventListener("click", () => helpDialog.close());
 document.getElementById("got-it").addEventListener("click", () => helpDialog.close());
+
+const installButton = document.getElementById("install-button");
+let installPromptEvent = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPromptEvent = event;
+  installButton.hidden = false;
+});
+
+installButton.addEventListener("click", async () => {
+  if (!installPromptEvent) return;
+  try {
+    await installPromptEvent.prompt();
+    const choice = await installPromptEvent.userChoice;
+    showToast(tr(choice.outcome === "accepted" ? "installAccepted" : "installDismissed"));
+  } catch (error) {
+    console.error("Could not start the ShramVoice install prompt.", error);
+    showToast(tr("installFailed"));
+  } finally {
+    installPromptEvent = null;
+    installButton.hidden = true;
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  installPromptEvent = null;
+  installButton.hidden = true;
+  showToast(tr("installComplete"));
+});
+
+const isLocalhost = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
+  location.hostname.endsWith(".localhost");
+const isSecureWebOrigin = window.isSecureContext &&
+  (location.protocol === "https:" || (location.protocol === "http:" && isLocalhost));
+if (isSecureWebOrigin && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js")
+    .catch((error) => {
+      console.error("Could not register the ShramVoice offline service worker.", error);
+      showToast(tr("offlineRegistrationFailed"));
+    });
+}
 
 render();

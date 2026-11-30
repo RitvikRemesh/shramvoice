@@ -4,7 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f7f2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ShramVoice">
     <title>ShramVoice — Your work, your record</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/shramvoice-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/shramvoice-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,13 +40,16 @@
         <header class="topbar">
           <a class="mobile-brand" href="#overview" aria-label="ShramVoice home" data-i18n-aria="home"><span class="brand-mark">✳</span><span class="brand-name">shram<span>voice</span></span></a>
           <div class="location"><span class="location-pin">⌖</span><span>Kochi, Kerala</span><span class="location-dot"></span><span class="today-label" id="today-label"></span></div>
-          <div class="topbar-actions"><span class="offline-pill"><span></span><span data-i18n="savedOnDevice">Saved on this device</span></span><button class="account-button" id="account-button" type="button" aria-label="Account and sync" data-i18n-aria="accountSync"><span aria-hidden="true">♙</span><span class="account-button-label" data-i18n="accountSync">Account &amp; sync</span></button><button class="icon-button" id="help-button" aria-label="Help" data-i18n-aria="help">?</button></div>
+          <div class="topbar-actions"><span class="offline-pill"><span></span><span data-i18n="savedOnDevice">Saved on this device</span></span><button class="account-button install-button" id="install-button" type="button" aria-label="Install ShramVoice" data-i18n-aria="installApp" hidden><span aria-hidden="true">↓</span><span class="install-button-label" data-i18n="installApp">Install</span></button><button class="account-button" id="account-button" type="button" aria-label="Account and sync" data-i18n-aria="accountSync"><span aria-hidden="true">♙</span><span class="account-button-label" data-i18n="accountSync">Account &amp; sync</span></button><button class="icon-button" id="help-button" aria-label="Help" data-i18n-aria="help">?</button></div>
         </header>
 
         <div class="content-wrap">
           <section class="welcome-row">
             <div><p class="eyebrow" data-i18n="welcomeEyebrow">YOUR WORK. YOUR RECORD.</p><h1><span data-i18n="welcomeTitle">Good morning, Ravi</span> <span class="wave">✳</span></h1><p class="welcome-subtitle" data-i18n="welcomeSubtitle">A clear record of every hard-earned rupee.</p></div>
-            <button class="secondary-button" id="export-button"><span class="download-icon">↓</span><span data-i18n="downloadReport">Download report</span></button>
+            <div class="welcome-actions">
+              <button class="secondary-button" id="share-button" type="button" aria-label="Share wage summary" data-i18n-aria="shareSummary"><span class="share-icon" aria-hidden="true">↗</span><span data-i18n="shareSummary">Share summary</span></button>
+              <button class="secondary-button" id="export-button"><span class="download-icon">↓</span><span data-i18n="downloadReport">Download report</span></button>
+            </div>
           </section>
 
           <section class="summary-grid" aria-label="Wage summary" data-i18n-aria="wageSummary">
@@ -120,7 +128,20 @@
         <div class="edit-dialog-actions"><button class="edit-record" id="cancel-edit" type="button" data-i18n="cancel">Cancel</button><button class="confirm-record" type="submit" data-i18n="saveChanges">Save changes</button></div>
       </form>
     </dialog>
-    <dialog class="help-dialog" id="help-dialog"><button class="dialog-close" id="close-help" aria-label="Close" data-i18n-aria="close">×</button><span class="dialog-icon">✳</span><p class="eyebrow" data-i18n="quickGuide">A QUICK GUIDE</p><h2 data-i18n="helpTitle">Your work, remembered.</h2><p data-i18n="helpBodyOne">Tell ShramVoice how many hours you worked, your agreed daily wage and how much you received. Check the details, then confirm to save them on this device.</p><p data-i18n="helpBodyTwo">You can ask questions or download your wage book as a CSV report at any time.</p><button class="primary-button" id="got-it" data-i18n="gotIt">Got it</button></dialog>
+    <dialog class="help-dialog" id="help-dialog"><button class="dialog-close" id="close-help" aria-label="Close" data-i18n-aria="close">×</button><span class="dialog-icon">✳</span><p class="eyebrow" data-i18n="quickGuide">A QUICK GUIDE</p><h2 data-i18n="helpTitle">Your work, remembered.</h2><p data-i18n="helpBodyOne">Tell ShramVoice how many hours you worked, your agreed daily wage and how much you received. Check the details, then confirm to save them on this device.</p><p data-i18n="helpBodyTwo">Ask about wages, share this month's summary with your employer, or download a CSV report.</p><p data-i18n="offlineInstallHelp">For offline use, install from your browser menu. On iPhone/iPad, use Share → Add to Home Screen.</p><button class="primary-button" id="got-it" data-i18n="gotIt">Got it</button></dialog>
+    <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-dialog-title">
+      <button class="dialog-close" id="close-share" type="button" aria-label="Close" data-i18n-aria="close">×</button>
+      <p class="eyebrow" data-i18n="shareSummary">SHARE SUMMARY</p>
+      <h2 id="share-dialog-title" data-i18n="shareDialogTitle">Share a wage summary</h2>
+      <p class="share-intro" data-i18n="shareDialogIntro">Review this monthly summary before sharing it with your employer.</p>
+      <textarea id="share-message" rows="9" readonly aria-label="Wage summary message" data-i18n-aria="shareMessage"></textarea>
+      <p class="cloud-note" data-i18n="shareDisclaimerNote">This is a summary of your personal records, not an official payslip.</p>
+      <div class="share-actions">
+        <a class="confirm-record" id="share-whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1" data-i18n="shareViaWhatsApp">Open WhatsApp</a>
+        <button class="edit-record" id="copy-share-message" type="button" data-i18n="copyShareMessage">Copy message</button>
+      </div>
+      <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+    </dialog>
     <dialog class="cloud-dialog" id="account-dialog" aria-labelledby="cloud-title">
       <button class="dialog-close" id="close-account" type="button" aria-label="Close" data-i18n-aria="close">×</button>
       <p class="eyebrow" data-i18n="accountSync">ACCOUNT &amp; SYNC</p>
