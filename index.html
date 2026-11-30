@@ -66,6 +66,7 @@
             <article class="voice-card" aria-labelledby="voice-heading">
               <div class="voice-heading-row"><div><p class="eyebrow light-eyebrow" data-i18n="quickRecord">QUICK RECORD</p><h2 id="voice-heading" data-i18n="workToday">How was work today?</h2></div><span class="voice-card-icon">✳</span></div>
               <p class="voice-description" data-i18n="workDescription">Just tell me what you worked and what you were paid.</p>
+              <p class="voice-overtime-hint" data-i18n="overtimeEntryHint">For overtime, include the hours and the extra pay agreed with your employer.</p>
               <div class="language-row"><label for="voice-language" data-i18n="languageLabel">Language</label><select id="voice-language" aria-label="Interface and voice language" data-i18n-aria="languageLabel"><option value="en-IN">English</option><option value="ml-IN">മലയാളം · Malayalam</option><option value="hi-IN">हिन्दी · Hindi</option><option value="bn-IN">বাংলা · Bengali</option><option value="or-IN">ଓଡ଼ିଆ · Odia</option></select><span class="language-chevron">⌄</span></div>
               <div class="voice-input-wrap"><textarea id="voice-input" rows="2" aria-label="Describe your work" data-i18n-aria="describeWork" placeholder="For example: I worked 8 hours today. My wage is 800 rupees, and I received 500." data-i18n-placeholder="entryPlaceholder"></textarea><button class="mic-button" id="mic-button" aria-label="Start voice recording" data-i18n-aria="startRecording"><span class="mic-icon">🎙</span></button></div>
               <div class="voice-controls"><span class="recording-status" id="recording-status" data-i18n="tapToSpeak">Tap the mic to speak, or type here</span><button class="text-button" id="sample-button"><span data-i18n="tryExample">Try an example</span> <span>→</span></button></div>
@@ -98,6 +99,24 @@
       </main>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
+      <button class="dialog-close" id="cancel-edit-top" type="button" aria-label="Close" data-i18n-aria="close">×</button>
+      <p class="eyebrow" data-i18n="editRecordEyebrow">WAGE BOOK</p>
+      <h2 id="edit-title" data-i18n="editWorkday">Edit workday</h2>
+      <form id="edit-form">
+        <div class="edit-fields">
+          <label><span data-i18n="fieldDate">Work date</span><input id="edit-date" type="date" required></label>
+          <label><span data-i18n="hoursWorked">Hours worked</span><input id="edit-hours" type="number" min="0.25" step="0.25" required></label>
+          <label><span data-i18n="baseWage">Agreed daily wage (₹)</span><input id="edit-base-wage" type="number" min="0" step="1" required></label>
+          <label><span data-i18n="overtimeHours">Overtime hours</span><input id="edit-overtime-hours" type="number" min="0" step="0.25" value="0"></label>
+          <label><span data-i18n="overtimePay">Agreed extra overtime pay (₹)</span><input id="edit-overtime-pay" type="number" min="0" step="1" value="0"></label>
+          <label><span data-i18n="paidAmount">Amount received (₹)</span><input id="edit-paid" type="number" min="0" step="1" required></label>
+        </div>
+        <p class="edit-policy-note" data-i18n="overtimePolicyNote">Enter the extra pay agreed with your employer. No overtime multiplier is assumed.</p>
+        <p class="edit-error" id="edit-error" role="alert" hidden></p>
+        <div class="edit-dialog-actions"><button class="edit-record" id="cancel-edit" type="button" data-i18n="cancel">Cancel</button><button class="confirm-record" type="submit" data-i18n="saveChanges">Save changes</button></div>
+      </form>
+    </dialog>
     <dialog class="help-dialog" id="help-dialog"><button class="dialog-close" id="close-help" aria-label="Close" data-i18n-aria="close">×</button><span class="dialog-icon">✳</span><p class="eyebrow" data-i18n="quickGuide">A QUICK GUIDE</p><h2 data-i18n="helpTitle">Your work, remembered.</h2><p data-i18n="helpBodyOne">Tell ShramVoice how many hours you worked, your agreed daily wage and how much you received. Check the details, then confirm to save them on this device.</p><p data-i18n="helpBodyTwo">You can ask questions or download your wage book as a CSV report at any time.</p><button class="primary-button" id="got-it" data-i18n="gotIt">Got it</button></dialog>
     <script src="i18n.js"></script>
     <script src="app.js"></script>

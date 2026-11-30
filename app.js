@@ -13,6 +13,7 @@ let pendingRecord = null;
 let recognition = null;
 let toastTimer;
 let showAllRecords = false;
+let editingRecordId = null;
 
 languageSelect.value = i18n.language;
 dateLabel.textContent = new Intl.DateTimeFormat(i18n.locale, { weekday: "short", day: "numeric", month: "short" }).format(today);
@@ -46,7 +47,13 @@ function getRecords() {
       }));
     }
     const records = JSON.parse(saved);
-    if (!Array.isArray(records) || records.some((record) => !record || typeof record.date !== "string" || !Number.isFinite(record.earned) || !Number.isFinite(record.paid))) {
+    if (!Array.isArray(records) || records.some((record) => !record || typeof record.date !== "string" ||
+        !Number.isFinite(record.hours) || record.hours <= 0 ||
+        !Number.isFinite(record.earned) || record.earned < 0 ||
+        !Number.isFinite(record.paid) || record.paid < 0 ||
+        (record.baseWage !== undefined && (!Number.isFinite(record.baseWage) || record.baseWage < 0)) ||
+        (record.overtimeHours !== undefined && (!Number.isFinite(record.overtimeHours) || record.overtimeHours < 0)) ||
+        (record.overtimePay !== undefined && (!Number.isFinite(record.overtimePay) || record.overtimePay < 0)))) {
       throw new Error("Saved wage records are not in the expected format.");
     }
     return records;
@@ -104,6 +111,16 @@ function render() {
     const row = document.createElement("div");
     row.className = "record-row";
     row.innerHTML = `<div class="record-date"><strong>${new Intl.NumberFormat(i18n.locale).format(date.getDate())}</strong><span>${new Intl.DateTimeFormat(i18n.locale, { month: "short" }).format(date)}</span></div><div class="record-detail"><strong>${tr("rowWorkday", { hours: new Intl.NumberFormat(i18n.locale).format(record.hours) })}</strong><span>${tr("rowEarnedPaid", { earned: money(record.earned), paid: money(record.paid) })}</span></div><div class="record-amount ${pending === 0 ? "paid" : ""}"><strong>${pending === 0 ? tr("rowSettled") : tr("rowDue", { amount: money(pending) })}</strong><span>${pending === 0 ? tr("rowAllPaid") : tr("rowPending")}</span></div>`;
+    if (record.overtimeHours > 0) {
+      row.querySelector(".record-detail span").textContent += ` · ${tr("rowOvertimeHours", { hours: new Intl.NumberFormat(i18n.locale).format(record.overtimeHours) })}`;
+    }
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "record-edit";
+    editButton.textContent = "✎";
+    editButton.setAttribute("aria-label", tr("editRecordAria", { date: new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" }).format(date) }));
+    editButton.addEventListener("click", () => openRecordEditor(record));
+    row.append(editButton);
     list.append(row);
   });
 }
@@ -136,19 +153,40 @@ function parseEntry(text) {
     /(?:₹|rs\.?|rupees?|रुपये|രൂപ|টাকা|ଟଙ୍କା)\s*(\d+(?:\.\d+)?)/i,
     /(\d+(?:\.\d+)?)\s*(?:₹|rs\.?|rupees?|रुपये|രൂപ|টাকা|ଟଙ୍କା)/i
   ]);
+  const overtimeHours = extractAmount(normalized, [
+    /(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|घंटे|മണിക്കൂർ|ঘণ্টা|ଘଣ୍ଟା)\s*(?:of\s*)?(?:overtime|ot|extra|ओवरटाइम|अतिरिक्त|ഓവർടൈം|അധിക|ওভারটাইম|অতিরিক্ত|ଓଭରଟାଇମ|ଅତିରିକ୍ତ)/i,
+    /(\d+(?:\.\d+)?)\s*(?:overtime|ot|extra|ओवरटाइम|अतिरिक्त|ഓവർടൈം|അധിക|ওভারটাইম|অতিরিক্ত|ଓଭରଟାଇମ|ଅତିରିକ୍ତ)\s*(?:hours?|hrs?|घंटे|മണിക്കൂർ|ঘণ্টা|ଘଣ୍ଟା)?/i
+  ]) || 0;
+  const overtimePay = extractAmount(normalized, [
+    /(?:overtime pay|extra pay|ot pay|ओवरटाइम(?: की| का)? (?:मजदूरी|मज़दूरी|पैसा)|अतिरिक्त (?:भुगतान|मजदूरी)|ഓവർടൈം കൂലി|അധിക കൂലി|ওভারটাইমের মজুরি|অতিরিক্ত মজুরি|ଓଭରଟାଇମ ମଜୁରି|ଅତିରିକ୍ତ ମଜୁରି)\D{0,30}(\d+(?:\.\d+)?)/i,
+    /(\d+(?:\.\d+)?)\s*(?:rupees?|रुपये|രൂപ|টাকা|ଟଙ୍କା)?\D{0,18}(?:overtime pay|extra pay|ot pay|ओवरटाइम(?: की| का)? (?:मजदूरी|मज़दूरी|पैसा)|अतिरिक्त (?:भुगतान|मजदूरी)|ഓവർടൈം കൂലി|അധിക കൂലി|ওভারটাইমের মজুরি|অতিরিক্ত মজুরি|ଓଭରଟାଇମ ମଜୁରି|ଅତିରିକ୍ତ ମଜୁରି)/i
+  ]);
   const paid = extractAmount(normalized, [
     /(?:received|paid|got|only|मिले|प्राप्त|കിട്ടി|ലഭിച്ചു|পেয়েছি|ପାଇଲି)\D{0,25}(\d+(?:\.\d+)?)/i,
     /(\d+(?:\.\d+)?)\s*(?:rupees?|रुपये|രൂപ|টাকা|ଟଙ୍କା)?\D{0,15}(?:मिले|प्राप्त|കിട്ടി|ലഭിച്ചു|পেয়েছি|ପାଇଲି)/i
   ]);
   if (hours === null || wage === null || paid === null || wage < 0 || paid < 0 || hours <= 0) return null;
-  const earned = wage;
-  return { id: `work-${Date.now()}`, date: localDate(today), hours, earned, paid };
+  if (overtimeHours > 0 && overtimePay === null) return { overtimeHours, overtimePay: null };
+  const totalOvertimePay = overtimePay || 0;
+  return {
+    id: `work-${Date.now()}`,
+    date: localDate(today),
+    hours,
+    baseWage: wage,
+    overtimeHours,
+    overtimePay: totalOvertimePay,
+    earned: wage + totalOvertimePay,
+    paid
+  };
 }
 
 function renderPreview(record) {
   const pending = Math.max(0, record.earned - record.paid);
+  const overtime = record.overtimeHours > 0
+    ? `<div class="preview-item"><span>${tr("overtimeHours")}</span><strong>${new Intl.NumberFormat(i18n.locale).format(record.overtimeHours)}</strong></div><div class="preview-item"><span>${tr("overtimePayPreview")}</span><strong>${money(record.overtimePay)}</strong></div><div class="preview-item"><span>${tr("totalEarned")}</span><strong>${money(record.earned)}</strong></div>`
+    : "";
   preview.hidden = false;
-  preview.innerHTML = `<h3>${tr("checkWorkday")}</h3><div class="preview-grid"><div class="preview-item"><span>${tr("hoursWorked")}</span><strong>${new Intl.NumberFormat(i18n.locale).format(record.hours)}</strong></div><div class="preview-item"><span>${tr("todaysWage")}</span><strong>${money(record.earned)}</strong></div><div class="preview-item"><span>${tr("amountReceived")}</span><strong>${money(record.paid)}</strong></div><div class="preview-item"><span>${pending > 0 ? tr("stillOwedPreview") : tr("balance")}</span><strong class="${pending > 0 ? "preview-pending" : ""}">${money(pending)}</strong></div></div><div class="preview-actions"><button class="edit-record" id="edit-record">${tr("changeDetails")}</button><button class="confirm-record" id="confirm-record">${tr("confirmSave")}</button></div>`;
+  preview.innerHTML = `<h3>${tr("checkWorkday")}</h3><div class="preview-grid"><div class="preview-item"><span>${tr("hoursWorked")}</span><strong>${new Intl.NumberFormat(i18n.locale).format(record.hours)}</strong></div><div class="preview-item"><span>${tr(record.overtimeHours > 0 ? "dailyWagePreview" : "todaysWage")}</span><strong>${money(record.baseWage ?? record.earned)}</strong></div>${overtime}<div class="preview-item"><span>${tr("amountReceived")}</span><strong>${money(record.paid)}</strong></div><div class="preview-item"><span>${pending > 0 ? tr("stillOwedPreview") : tr("balance")}</span><strong class="${pending > 0 ? "preview-pending" : ""}">${money(pending)}</strong></div></div><div class="preview-actions"><button class="edit-record" id="edit-record">${tr("changeDetails")}</button><button class="confirm-record" id="confirm-record">${tr("confirmSave")}</button></div>`;
   preview.querySelector("#edit-record").addEventListener("click", () => {
     preview.hidden = true;
     input.focus();
@@ -165,6 +203,76 @@ function renderPreview(record) {
   });
 }
 
+function openRecordEditor(record) {
+  editingRecordId = record.id;
+  document.getElementById("edit-date").value = record.date;
+  document.getElementById("edit-hours").value = record.hours;
+  document.getElementById("edit-base-wage").value = record.baseWage ?? record.earned;
+  document.getElementById("edit-overtime-hours").value = record.overtimeHours || 0;
+  document.getElementById("edit-overtime-pay").value = record.overtimePay || 0;
+  document.getElementById("edit-paid").value = record.paid;
+  document.getElementById("edit-error").hidden = true;
+  document.getElementById("edit-dialog").showModal();
+}
+
+document.getElementById("edit-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const overtimeHoursField = document.getElementById("edit-overtime-hours");
+  const overtimePayField = document.getElementById("edit-overtime-pay");
+  const overtimeHours = Number(overtimeHoursField.value || 0);
+  const overtimePay = Number(overtimePayField.value || 0);
+  const error = document.getElementById("edit-error");
+  if (overtimeHours > 0 && overtimePayField.value.trim() === "") {
+    error.textContent = tr("overtimePayRequired");
+    error.hidden = false;
+    overtimePayField.focus();
+    return;
+  }
+
+  const recordsIndex = records.findIndex((record) => record.id === editingRecordId);
+  if (recordsIndex === -1) {
+    error.textContent = tr("recordNotFound");
+    error.hidden = false;
+    return;
+  }
+
+  const existing = records[recordsIndex];
+  const updated = {
+    ...existing,
+    id: String(existing.id).startsWith("sample-") ? `work-${Date.now()}` : existing.id,
+    date: document.getElementById("edit-date").value,
+    hours: Number(document.getElementById("edit-hours").value),
+    baseWage: Number(document.getElementById("edit-base-wage").value),
+    overtimeHours,
+    overtimePay,
+    earned: Number(document.getElementById("edit-base-wage").value) + overtimePay,
+    paid: Number(document.getElementById("edit-paid").value)
+  };
+  if (!updated.date || !Number.isFinite(updated.hours) || updated.hours <= 0 ||
+      !Number.isFinite(updated.baseWage) || updated.baseWage < 0 ||
+      !Number.isFinite(updated.overtimeHours) || updated.overtimeHours < 0 ||
+      !Number.isFinite(updated.overtimePay) || updated.overtimePay < 0 ||
+      !Number.isFinite(updated.paid) || updated.paid < 0) {
+    error.textContent = tr("invalidRecordFields");
+    error.hidden = false;
+    return;
+  }
+
+  if (String(existing.id).startsWith("sample-")) {
+    records = records.filter((record) => !String(record.id).startsWith("sample-"));
+    records.push(updated);
+  } else {
+    records[recordsIndex] = updated;
+  }
+  saveRecords();
+  render();
+  document.getElementById("edit-dialog").close();
+  showToast(tr("recordUpdated"));
+});
+
+document.getElementById("cancel-edit").addEventListener("click", () => document.getElementById("edit-dialog").close());
+document.getElementById("cancel-edit-top").addEventListener("click", () => document.getElementById("edit-dialog").close());
+
 document.getElementById("sample-button").addEventListener("click", () => {
   input.value = tr("sampleEntry");
   input.focus();
@@ -176,6 +284,12 @@ document.getElementById("review-button").addEventListener("click", () => {
     pendingRecord = null;
     preview.hidden = false;
     preview.innerHTML = `<p class="preview-error">${tr("invalidEntry")}</p>`;
+    return;
+  }
+  if (record.overtimeHours > 0 && record.overtimePay === null) {
+    pendingRecord = null;
+    preview.hidden = false;
+    preview.innerHTML = `<p class="preview-error">${tr("overtimePayRequired")}</p>`;
     return;
   }
   pendingRecord = record;
@@ -322,10 +436,16 @@ document.getElementById("export-button").addEventListener("click", () => {
     showToast(tr("reportEmpty"));
     return;
   }
-  const rows = [[tr("csvDate"), tr("csvHours"), tr("csvEarned"), tr("csvReceived"), tr("csvPending")]];
+  const rows = [[
+    tr("csvDate"), tr("csvHours"), tr("csvBaseWage"), tr("csvOvertimeHours"),
+    tr("csvOvertimePay"), tr("csvEarned"), tr("csvReceived"), tr("csvPending")
+  ]];
   [...records].sort((a, b) => a.date.localeCompare(b.date)).forEach((record) => rows.push([
     record.date,
     record.hours,
+    record.baseWage ?? record.earned,
+    record.overtimeHours || 0,
+    record.overtimePay || 0,
     record.earned,
     record.paid,
     Math.max(0, record.earned - record.paid)
