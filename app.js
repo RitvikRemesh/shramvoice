@@ -476,7 +476,12 @@ document.getElementById("export-button").addEventListener("click", () => {
     record.paid,
     Math.max(0, record.earned - record.paid)
   ]));
-  const csv = rows.map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const csvRows = rows.map((row) => row.map((value) => {
+    const text = String(value);
+    const safeText = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+    return `"${safeText.replace(/"/g, '""')}"`;
+  }));
+  const csv = "\ufeff" + csvRows.map((row) => row.join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
