@@ -3,7 +3,7 @@ const translations = {
     htmlLang: "en-IN", documentTitle: "ShramVoice — Your work, your record",
     mainNavigation: "Main navigation", home: "ShramVoice home", yourSpace: "YOUR SPACE", overview: "Overview", myRecords: "My records", reminders: "Reminders",
     recordsStayYours: "Your records stay yours", savedPrivately: "Saved privately on this device", workerAccount: "Worker account",
-    profileOptions: "Profile options", savedOnDevice: "Saved on this device", help: "Help",
+    profileOptions: "Profile options", savedOnDevice: "Saved on this device", offlineStatus: "Offline — records stay saved", help: "Help",
     welcomeEyebrow: "YOUR WORK. YOUR RECORD.", welcomeTitle: "Good morning, Ravi", welcomeSubtitle: "A clear record of every hard-earned rupee.",
     downloadReport: "Download report", wageSummary: "Wage summary", stillOwed: "Still owed to you",
     pendingCaptionOne: "1 workday with pending wages", pendingCaptionMany: "{count} workdays with pending wages", daysWorked: "Days worked",

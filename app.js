@@ -26,6 +26,13 @@ function tr(key, values) {
   return i18n.translate(key, values);
 }
 
+function updateConnectionStatus() {
+  const status = document.getElementById("connection-status");
+  const offline = !navigator.onLine;
+  status.classList.toggle("is-offline", offline);
+  status.querySelector("span:last-child").textContent = tr(offline ? "offlineStatus" : "savedOnDevice");
+}
+
 function localDate(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -91,6 +98,9 @@ function saveRecords() {
 
 window.addEventListener("shramvoice:records-updated", () => {
   records = getRecords();
+  window.addEventListener("online", updateConnectionStatus);
+  window.addEventListener("offline", updateConnectionStatus);
+  updateConnectionStatus();
   render();
 });
 

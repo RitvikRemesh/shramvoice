@@ -58,6 +58,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .topbar-actions { align-items: center; display: flex; gap: 14px; }
 .offline-pill { align-items: center; background: #f1f5ed; border-radius: 20px; color: #5b775d; display: flex; font-size: 10px; gap: 6px; padding: 7px 10px; }
 .offline-pill span { background: #76a878; border-radius: 50%; height: 6px; width: 6px; }
+.offline-pill.is-offline { background: #fff1df; color: #96652f; }
+.offline-pill.is-offline span { background: #d4944f; }
 .icon-button { background: transparent; border: 1px solid #dfe4dc; border-radius: 50%; color: #69756d; font-size: 12px; height: 25px; width: 25px; }
 .account-button { align-items: center; background: #fff; border: 1px solid #dfe4dc; border-radius: 7px; color: #44554b; cursor: pointer; display: flex; font-size: 10px; font-weight: 700; gap: 6px; padding: 7px 9px; }
 .account-button:hover { border-color: #9baa96; }
