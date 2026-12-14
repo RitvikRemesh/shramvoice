@@ -51,6 +51,7 @@ const translations = {
     emptyQuestion: "Type a question about your wages or workdays.", reportEmpty: "Add a workday record before downloading your report.",
     reminderSaved: "Reminder preference saved on this device.", reminderDisabled: "Daily reminder turned off.",
     storageError: "Saved records could not be read. A fresh wage book is ready.",
+    storageSaveError: "Could not save this device. Check browser storage settings and try again.",
     rowWorkday: "Workday · {hours} hours", rowEarnedPaid: "Earned {earned} · Paid {paid}", rowSettled: "Settled", rowAllPaid: "All paid",
     rowDue: "{amount} due", rowPending: "Pending", csvDate: "Date", csvHours: "Hours worked", csvBaseWage: "Daily wage (INR)",
     csvOvertimeHours: "Overtime hours", csvOvertimePay: "Overtime pay (INR)", csvEarned: "Total wage earned (INR)",

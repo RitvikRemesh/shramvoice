@@ -80,8 +80,13 @@ function getRecords() {
 let records = getRecords();
 
 function saveRecords() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-  window.dispatchEvent(new Event("shramvoice:records-saved"));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    window.dispatchEvent(new Event("shramvoice:records-saved"));
+  } catch (error) {
+    console.error("Could not save ShramVoice records.", error);
+    showToast(tr("storageSaveError"));
+  }
 }
 
 window.addEventListener("shramvoice:records-updated", () => {
