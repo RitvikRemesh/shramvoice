@@ -7,6 +7,8 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
+  "categories": ["business", "finance", "productivity"],
   "background_color": "#f6f7f2",
   "theme_color": "#f6f7f2",
   "icons": [
