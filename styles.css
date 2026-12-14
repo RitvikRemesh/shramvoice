@@ -285,6 +285,16 @@ h1, h2 { font-family: Manrope, sans-serif; letter-spacing: -.7px; }
   .recent-card { min-height: 320px; }
   .ask-card, .reminder-card { min-height: 145px; }
 }
+@media print {
+  .sidebar, .topbar, .welcome-actions, .voice-card, .bottom-grid, .toast, dialog {
+    display: none !important;
+  }
+  .main-content { margin-left: 0; }
+  .content-wrap { max-width: none; padding: 0; }
+  .summary-grid, .work-grid { grid-template-columns: repeat(3, 1fr); }
+  .recent-card { break-inside: avoid; }
+}
+
 @media (max-width: 430px) {
   .topbar { padding: 0 14px; }
   .topbar-actions { gap: 8px; }
