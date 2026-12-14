@@ -63,7 +63,14 @@ self.addEventListener("fetch", (event) => {
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
-    const response = await fetch(request);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    let response;
+    try {
+      response = await fetch(request, { signal: controller.signal });
+    } finally {
+      clearTimeout(timeout);
+    }
     if (response.ok) {
       const cache = await caches.open(CACHE_NAME);
       try {
