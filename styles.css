@@ -20,6 +20,10 @@
 body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
+@media (pointer: coarse) {
+  button, .account-button, .icon-button, .view-all { min-height: 44px; }
+  .icon-button, .account-button { min-width: 44px; }
+}
 a { color: inherit; text-decoration: none; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible {
   outline: 3px solid #a9c97d;
