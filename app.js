@@ -122,7 +122,11 @@ function render() {
   const list = document.getElementById("records-list");
   const empty = document.getElementById("empty-records");
   list.replaceChildren();
-  const sortedRecords = [...records].sort((a, b) => b.date.localeCompare(a.date));
+  const sortedRecords = [...records].sort((a, b) =>
+    b.date.localeCompare(a.date) ||
+    String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")) ||
+    String(a.id).localeCompare(String(b.id))
+  );
   const latest = showAllRecords ? sortedRecords : sortedRecords.slice(0, 4);
   document.getElementById("show-all").hidden = records.length <= 4;
   document.getElementById("show-all").innerHTML = `<span>${tr(showAllRecords ? "showRecent" : "seeAll")}</span> <span>${showAllRecords ? "↑" : "→"}</span>`;
