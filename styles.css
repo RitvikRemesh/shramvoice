@@ -16,6 +16,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.noscript-message { background: #fff1df; color: #6d4a25; margin: 0; padding: 12px 20px; text-align: center; }
 body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
