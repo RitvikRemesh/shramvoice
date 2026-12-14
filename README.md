@@ -21,3 +21,8 @@ Then open `http://localhost:8080`.
 - Optional browser reminders
 - Optional Supabase account sync
 - Offline PWA shell and install support
+
+## Privacy
+
+Local wage records remain in the browser unless Supabase sync is configured and used.
+Cloud sync only sends the wage-record fields defined by the project setup guide.
