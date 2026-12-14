@@ -33,6 +33,12 @@ function localDate(date) {
   return `${year}-${month}-${day}`;
 }
 
+function parseLocalDate(date) {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const value = new Date(`${date}T00:00:00`);
+  return Number.isNaN(value.getTime()) ? null : value;
+}
+
 function getRecords() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
