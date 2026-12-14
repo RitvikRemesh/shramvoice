@@ -57,7 +57,7 @@ function getRecords() {
       }));
     }
     const records = JSON.parse(saved);
-    if (!Array.isArray(records) || records.some((record) => !record || typeof record.date !== "string" ||
+    if (!Array.isArray(records) || records.some((record) => !record || !parseLocalDate(record.date) ||
         !Number.isFinite(record.hours) || record.hours <= 0 ||
         !Number.isFinite(record.earned) || record.earned < 0 ||
         !Number.isFinite(record.paid) || record.paid < 0 ||
