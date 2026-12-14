@@ -12,3 +12,12 @@ python -m http.server 8080
 ```
 
 Then open `http://localhost:8080`.
+
+## Features
+
+- Voice or text entry for workdays and overtime
+- Monthly wage, payment, and pending-wage summaries
+- CSV export and shareable monthly summaries
+- Optional browser reminders
+- Optional Supabase account sync
+- Offline PWA shell and install support
