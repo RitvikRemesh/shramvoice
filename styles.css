@@ -239,6 +239,13 @@ h1, h2 { font-family: Manrope, sans-serif; letter-spacing: -.7px; }
 .share-status.error { color: #a64b37; }
 .sr-only { clip: rect(0,0,0,0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media (min-width: 1450px) { .content-wrap { padding-top: 47px; } }
 @media (max-width: 1050px) {
   .sidebar { width: 205px; }
