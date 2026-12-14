@@ -489,7 +489,7 @@ document.getElementById("export-button").addEventListener("click", () => {
   document.body.append(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 const shareDialog = document.getElementById("share-dialog");
