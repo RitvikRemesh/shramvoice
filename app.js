@@ -95,7 +95,8 @@ function money(amount) {
 
 function monthRecords() {
   return records.filter((record) => {
-    const date = new Date(`${record.date}T00:00:00`);
+    const date = parseLocalDate(record.date);
+    if (!date) return false;
     return date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth();
   });
 }
@@ -122,7 +123,7 @@ function render() {
   document.getElementById("show-all").innerHTML = `<span>${tr(showAllRecords ? "showRecent" : "seeAll")}</span> <span>${showAllRecords ? "↑" : "→"}</span>`;
   empty.hidden = latest.length !== 0;
   latest.forEach((record) => {
-    const date = new Date(`${record.date}T00:00:00`);
+    const date = parseLocalDate(record.date) || new Date();
     const pending = Math.max(0, record.earned - record.paid);
     const row = document.createElement("div");
     row.className = "record-row";
