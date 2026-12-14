@@ -106,11 +106,15 @@ function monthRecords() {
   });
 }
 
+function pendingFor(record) {
+  return Math.max(0, record.earned - record.paid);
+}
+
 function render() {
   const month = monthRecords();
   const hasExampleRecords = records.some((record) => String(record.id).startsWith("sample-"));
   document.getElementById("sample-badge").hidden = !hasExampleRecords;
-  const outstanding = records.reduce((sum, record) => sum + Math.max(0, record.earned - record.paid), 0);
+  const outstanding = records.reduce((sum, record) => sum + pendingFor(record), 0);
   document.getElementById("pending-total").textContent = money(outstanding);
   document.getElementById("days-total").innerHTML = `${new Intl.NumberFormat(i18n.locale).format(month.length)} <small>${tr(month.length === 1 ? "dayUnit" : "daysUnit")}</small>`;
   document.getElementById("paid-total").textContent = money(month.reduce((sum, record) => sum + record.paid, 0));
