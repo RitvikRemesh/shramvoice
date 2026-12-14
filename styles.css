@@ -298,6 +298,14 @@ h1, h2 { font-family: Manrope, sans-serif; letter-spacing: -.7px; }
   .recent-card { break-inside: avoid; }
 }
 
+@media (max-width: 360px) {
+  .offline-pill { max-width: 86px; }
+  .welcome-actions { flex-direction: column; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .summary-card:last-child { display: none; }
+  .preview-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 430px) {
   .topbar { padding: 0 14px; }
   .topbar-actions { gap: 8px; }
