@@ -625,7 +625,12 @@ Object.entries(localizedPwaStrings).forEach(([language, strings]) => Object.assi
 Object.entries(localizedDynamicStrings).forEach(([language, strings]) => Object.assign(translations[language], strings));
 
 const languageCodes = Object.keys(translations);
-let currentLanguage = localStorage.getItem("shramvoice.language.v1") || "en-IN";
+let currentLanguage = "en-IN";
+try {
+  currentLanguage = localStorage.getItem("shramvoice.language.v1") || "en-IN";
+} catch (error) {
+  currentLanguage = "en-IN";
+}
 if (!languageCodes.includes(currentLanguage)) currentLanguage = "en-IN";
 
 function translate(key, values) {
@@ -642,7 +647,11 @@ function translate(key, values) {
 function applyLanguage(language) {
   if (!languageCodes.includes(language)) language = "en-IN";
   currentLanguage = language;
-  localStorage.setItem("shramvoice.language.v1", language);
+  try {
+    localStorage.setItem("shramvoice.language.v1", language);
+  } catch (error) {
+    // The interface can still use the selected language for this visit.
+  }
   document.documentElement.lang = translations[language].htmlLang;
   document.title = translate("documentTitle");
   document.querySelectorAll("[data-i18n]").forEach((element) => {
