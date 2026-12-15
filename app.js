@@ -98,24 +98,25 @@ function saveRecords() {
 
 window.addEventListener("shramvoice:records-updated", () => {
   records = getRecords();
-  window.addEventListener("online", updateConnectionStatus);
-  window.addEventListener("offline", updateConnectionStatus);
-  updateConnectionStatus();
   render();
-
-  function updateActiveNavigation() {
-    const target = location.hash || "#overview";
-    document.querySelectorAll(".nav-link").forEach((link) => {
-      const active = link.getAttribute("href") === target;
-      link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-  }
-
-  window.addEventListener("hashchange", updateActiveNavigation);
-  updateActiveNavigation();
 });
+
+window.addEventListener("online", updateConnectionStatus);
+window.addEventListener("offline", updateConnectionStatus);
+updateConnectionStatus();
+
+function updateActiveNavigation() {
+  const target = location.hash || "#overview";
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    const active = link.getAttribute("href") === target;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+window.addEventListener("hashchange", updateActiveNavigation);
+updateActiveNavigation();
 
 function money(amount) {
   return new Intl.NumberFormat(i18n.locale, { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
