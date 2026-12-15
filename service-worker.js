@@ -42,7 +42,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
-        if (response.ok) {
+        const contentType = response.headers.get("content-type") || "";
+        if (response.ok && contentType.includes("text/html")) {
           const cache = await caches.open(CACHE_NAME);
           try {
             await cache.put("./index.html", response.clone());
