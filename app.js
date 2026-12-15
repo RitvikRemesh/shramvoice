@@ -304,7 +304,7 @@ document.getElementById("edit-form").addEventListener("submit", (event) => {
     paid: Number(document.getElementById("edit-paid").value),
     updatedAt: new Date().toISOString()
   };
-  if (!updated.date || !Number.isFinite(updated.hours) || updated.hours <= 0 ||
+  if (!parseLocalDate(updated.date) || !Number.isFinite(updated.hours) || updated.hours <= 0 ||
       !Number.isFinite(updated.baseWage) || updated.baseWage < 0 ||
       !Number.isFinite(updated.overtimeHours) || updated.overtimeHours < 0 ||
       !Number.isFinite(updated.overtimePay) || updated.overtimePay < 0 ||
