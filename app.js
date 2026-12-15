@@ -40,6 +40,11 @@ function localDate(date) {
   return `${year}-${month}-${day}`;
 }
 
+function createRecordId() {
+  if (window.crypto?.randomUUID) return `work-${window.crypto.randomUUID()}`;
+  return `work-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 function parseLocalDate(date) {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const value = new Date(`${date}T00:00:00`);
@@ -223,7 +228,7 @@ function parseEntry(text) {
   if (overtimeHours > 0 && overtimePay === null) return { overtimeHours, overtimePay: null };
   const totalOvertimePay = overtimePay || 0;
   return {
-    id: `work-${Date.now()}`,
+    id: createRecordId(),
     date: localDate(today),
     hours,
     baseWage: wage,
@@ -294,7 +299,7 @@ document.getElementById("edit-form").addEventListener("submit", (event) => {
   const existing = records[recordsIndex];
   const updated = {
     ...existing,
-    id: String(existing.id).startsWith("sample-") ? `work-${Date.now()}` : existing.id,
+    id: String(existing.id).startsWith("sample-") ? createRecordId() : existing.id,
     date: document.getElementById("edit-date").value,
     hours: Number(document.getElementById("edit-hours").value),
     baseWage: Number(document.getElementById("edit-base-wage").value),
