@@ -188,6 +188,17 @@
   }
 
   function fromRemote(row) {
+    if (!row || typeof row !== "object" ||
+        typeof row.record_id !== "string" || !row.record_id ||
+        typeof row.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) {
+      throw new Error("Supabase returned an invalid wage record.");
+    }
+    const numericFields = [row.hours, row.base_wage, row.overtime_hours, row.overtime_pay, row.earned, row.paid];
+    if (numericFields.some((value) => value === null || value === undefined ||
+        !Number.isFinite(Number(value)) || Number(value) < 0) ||
+        Number(row.hours) <= 0) {
+      throw new Error("Supabase returned an invalid wage record.");
+    }
     return {
       id: String(row.record_id),
       date: row.date,
