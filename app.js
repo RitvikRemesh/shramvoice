@@ -70,7 +70,7 @@ function writeStorageValue(key, value) {
 
 function getRecords() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = readStorageValue(STORAGE_KEY);
     if (saved === null) {
       const sampleDates = [2, 4, 6, 8, 11, 13, 16, 18].map((offset) => {
         const date = new Date(today);
