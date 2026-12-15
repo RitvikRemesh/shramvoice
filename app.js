@@ -51,6 +51,23 @@ function parseLocalDate(date) {
   return Number.isNaN(value.getTime()) ? null : value;
 }
 
+function readStorageValue(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function writeStorageValue(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 function getRecords() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -81,7 +98,11 @@ function getRecords() {
     return records;
   } catch (error) {
     if (error instanceof SyntaxError || error.message === "Saved wage records are not in the expected format.") {
-      localStorage.removeItem(STORAGE_KEY);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (storageError) {
+        // Continue with an empty in-memory wage book.
+      }
       showToast(tr("storageError"));
       return [];
     }
@@ -618,8 +639,8 @@ copyShareButton.addEventListener("click", async () => {
 const reminderToggle = document.getElementById("reminder-toggle");
 const reminderTimeInput = document.getElementById("reminder-time");
 const reminderStatus = document.getElementById("reminder-status");
-reminderToggle.checked = localStorage.getItem(REMINDER_KEY) === "true";
-const savedReminderTime = localStorage.getItem(REMINDER_TIME_KEY);
+reminderToggle.checked = readStorageValue(REMINDER_KEY) === "true";
+const savedReminderTime = readStorageValue(REMINDER_TIME_KEY);
 if (savedReminderTime && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(savedReminderTime)) {
   reminderTimeInput.value = savedReminderTime;
 } else {
@@ -651,7 +672,7 @@ function clearReminderTimer() {
 
 function disableReminder(statusKey) {
   reminderToggle.checked = false;
-  localStorage.setItem(REMINDER_KEY, "false");
+  writeStorageValue(REMINDER_KEY, "false");
   clearReminderTimer();
   updateReminderLabel();
   updateReminderStatus(statusKey);
@@ -676,7 +697,7 @@ function scheduleReminder() {
   nextReminder.setHours(hours, minutes, 0, 0);
   const todayKey = localDate(now);
   if (nextReminder <= now) {
-    if (localStorage.getItem(REMINDER_LAST_SENT_KEY) === todayKey) {
+    if (readStorageValue(REMINDER_LAST_SENT_KEY) === todayKey) {
       nextReminder.setDate(nextReminder.getDate() + 1);
     } else {
       nextReminder.setTime(now.getTime());
@@ -684,7 +705,7 @@ function scheduleReminder() {
   }
 
   reminderTimer = setTimeout(() => {
-    const sentToday = localStorage.getItem(REMINDER_LAST_SENT_KEY) === localDate(new Date());
+    const sentToday = readStorageValue(REMINDER_LAST_SENT_KEY) === localDate(new Date());
     if (!reminderToggle.checked || sentToday) {
       scheduleReminder();
       return;
@@ -699,7 +720,7 @@ function scheduleReminder() {
         document.getElementById("voice-input").focus();
         notification.close();
       };
-      localStorage.setItem(REMINDER_LAST_SENT_KEY, localDate(new Date()));
+      writeStorageValue(REMINDER_LAST_SENT_KEY, localDate(new Date()));
       reminderTimer = null;
       scheduleReminder();
     } catch (error) {
@@ -730,7 +751,7 @@ async function enableReminder() {
     return;
   }
 
-  localStorage.setItem(REMINDER_KEY, "true");
+  writeStorageValue(REMINDER_KEY, "true");
   updateReminderLabel();
   updateReminderStatus("reminderScheduled");
   scheduleReminder();
@@ -752,7 +773,7 @@ reminderToggle.addEventListener("change", () => {
   if (reminderToggle.checked) {
     enableReminder();
   } else {
-    localStorage.setItem(REMINDER_KEY, "false");
+    writeStorageValue(REMINDER_KEY, "false");
     clearReminderTimer();
     updateReminderLabel();
     updateReminderStatus(null);
@@ -762,7 +783,7 @@ reminderToggle.addEventListener("change", () => {
 
 reminderTimeInput.addEventListener("change", () => {
   if (!reminderTimeInput.value) return;
-  localStorage.setItem(REMINDER_TIME_KEY, reminderTimeInput.value);
+  writeStorageValue(REMINDER_TIME_KEY, reminderTimeInput.value);
   if (reminderToggle.checked) {
     updateReminderStatus("reminderScheduled");
     scheduleReminder();
