@@ -95,9 +95,11 @@ function saveRecords() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
     window.dispatchEvent(new Event("shramvoice:records-saved"));
+    return true;
   } catch (error) {
     console.error("Could not save ShramVoice records.", error);
     showToast(tr("storageSaveError"));
+    return false;
   }
 }
 
@@ -252,9 +254,14 @@ function renderPreview(record) {
     input.focus();
   });
   preview.querySelector("#confirm-record").addEventListener("click", () => {
+    const previousRecords = records;
     records = records.filter((savedRecord) => !String(savedRecord.id).startsWith("sample-"));
     records.push(record);
-    saveRecords();
+    if (!saveRecords()) {
+      records = previousRecords;
+      render();
+      return;
+    }
     render();
     preview.hidden = true;
     input.value = "";
@@ -319,13 +326,18 @@ document.getElementById("edit-form").addEventListener("submit", (event) => {
     return;
   }
 
+  const previousRecords = [...records];
   if (String(existing.id).startsWith("sample-")) {
     records = records.filter((record) => !String(record.id).startsWith("sample-"));
     records.push(updated);
   } else {
     records[recordsIndex] = updated;
   }
-  saveRecords();
+  if (!saveRecords()) {
+    records = previousRecords;
+    render();
+    return;
+  }
   render();
   document.getElementById("edit-dialog").close();
   showToast(tr("recordUpdated"));
