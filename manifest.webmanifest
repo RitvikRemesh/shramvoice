@@ -4,7 +4,7 @@
   "short_name": "ShramVoice",
   "description": "A voice-first wage record for everyday work.",
   "lang": "en-IN",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
