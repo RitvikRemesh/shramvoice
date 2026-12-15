@@ -24,15 +24,22 @@
   let retryTimer;
 
   function readStoredObject(key) {
-    const raw = localStorage.getItem(key);
-    if (!raw) return null;
     try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
       const value = JSON.parse(raw);
       return value && typeof value === "object" && !Array.isArray(value) ? value : null;
     } catch (error) {
-      if (!(error instanceof SyntaxError)) throw error;
-      localStorage.removeItem(key);
-      return null;
+      if (error instanceof SyntaxError) {
+        try {
+          localStorage.removeItem(key);
+        } catch (storageError) {
+          // Storage may be unavailable while the app is running in a restricted browser context.
+        }
+        return null;
+      }
+      if (error instanceof DOMException) return null;
+      throw error;
     }
   }
 
@@ -165,11 +172,19 @@
   }
 
   function readRecords() {
-    const raw = localStorage.getItem(RECORDS_KEY);
-    if (!raw) return [];
-    const values = JSON.parse(raw);
-    if (!Array.isArray(values)) throw new Error("Local wage records are not a list.");
-    return values;
+    try {
+      const raw = localStorage.getItem(RECORDS_KEY);
+      if (!raw) return [];
+      const values = JSON.parse(raw);
+      if (!Array.isArray(values)) throw new Error("Local wage records are not a list.");
+      return values;
+    } catch (error) {
+      if (error instanceof SyntaxError) {
+        localStorage.removeItem(RECORDS_KEY);
+        return [];
+      }
+      throw error;
+    }
   }
 
   function fromRemote(row) {
